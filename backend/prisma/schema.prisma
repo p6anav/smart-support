@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+enum UserRole {
+  AGENT
+  LEAD
+  ADMIN
+}
+enum ActivityType {
+  COMMENT
+  STATUS_CHANGE
+  ASSIGNMENT_CHANGE
+  CREATED
+  UPDATED
+}
+model User {
+  id String @id @default(uuid()) @db.Uuid
+  name String
+  email String @unique
+  role UserRole @default(AGENT)
+  avatarInitials String @map("avatar_initials")
+  tickets Ticket[]
+  @@map("users")
+}
+model Ticket {
+  id String @id @default(dbgenerated("'SUP-' || nextval('ticket_number_seq')::text")) @db.VarChar(32)
+  title String @db.VarChar(160)
+  description String
+  category String
+  priority String
+  status String @default("Open")
+  assignedUserId String? @map("assigned_user_id") @db.Uuid
+  assignedUser User? @relation(fields: [assignedUserId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  dueDate DateTime? @map("due_date") @db.Date
+  activities TicketActivity[]
+  @@index([status, priority])
+  @@index([createdAt])
+  @@index([assignedUserId])
+  @@map("tickets")
+}
+model TicketActivity {
+  id String @id @default(uuid()) @db.Uuid
+  ticketId String @map("ticket_id") @db.VarChar(32)
+  ticket Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  actorName String @map("actor_name")
+  type ActivityType
+  content String
+  metadata Json @default("{}")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  @@index([ticketId, createdAt])
+  @@map("ticket_activities")
+}

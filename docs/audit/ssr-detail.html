@@ -1,0 +1,716 @@
+<!DOCTYPE html><html lang="en"><head>
+  <script type="module" src="/@vite/client"></script>
+<meta charset="utf-8"><title>Ticket details · SupportDesk AI</title><base href="/"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A focused support workspace for triaging issues, collaborating with your team, and resolving tickets with deterministic AI assistance."><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="styles.css"><style ng-app-id="ng">
+.app-main[_ngcontent-ng-c527138652] {
+  margin-left: 232px;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+main[_ngcontent-ng-c527138652] {
+  padding: 32px 36px 40px;
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+  flex: 1;
+  outline: none;
+}
+.app-footer[_ngcontent-ng-c527138652] {
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 36px;
+  font-size: 10px;
+  color: var(--ink-secondary);
+}
+.footer-divider[_ngcontent-ng-c527138652] {
+  margin: 0 10px;
+  color: #cbd5e1;
+}
+@media (max-width: 1100px) {
+  main[_ngcontent-ng-c527138652] {
+    padding: 28px 24px;
+  }
+}
+@media (max-width: 800px) {
+  .app-main[_ngcontent-ng-c527138652] {
+    margin-left: 0;
+  }
+  main[_ngcontent-ng-c527138652] {
+    padding: 24px 18px;
+  }
+  .app-footer[_ngcontent-ng-c527138652] {
+    padding: 18px;
+  }
+  .app-footer[_ngcontent-ng-c527138652]    > span[_ngcontent-ng-c527138652]:last-child {
+    display: none;
+  }
+}
+/*# sourceMappingURL=/app-shell.component.css.map */</style><style ng-app-id="ng">
+.sidebar[_ngcontent-ng-c2022687334] {
+  width: 232px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: #fff;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: 40;
+  padding: 28px 16px 0;
+}
+.brand[_ngcontent-ng-c2022687334] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink-primary);
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -.65px;
+  padding: 0 8px;
+}
+.brand-mark[_ngcontent-ng-c2022687334] {
+  display: grid;
+  place-items: center;
+  background: var(--brand-cobalt);
+  color: white;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+.brand-mark[_ngcontent-ng-c2022687334]   app-icon[_ngcontent-ng-c2022687334] {
+  width: 22px;
+  height: 22px;
+}
+.brand-ai[_ngcontent-ng-c2022687334] {
+  margin-left: 5px;
+  font-size: 10px;
+  letter-spacing: 0;
+  background: #eaf4fa;
+  color: var(--brand-cobalt);
+  padding: 3px 5px;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+.workspace[_ngcontent-ng-c2022687334] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 9px;
+  border: 1px solid var(--border-soft);
+  border-radius: 7px;
+  margin: 28px 0;
+}
+.workspace-mark[_ngcontent-ng-c2022687334] {
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  width: 29px;
+  height: 29px;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.workspace[_ngcontent-ng-c2022687334]   strong[_ngcontent-ng-c2022687334], 
+.profile[_ngcontent-ng-c2022687334]   strong[_ngcontent-ng-c2022687334] {
+  display: block;
+  font-size: 11px;
+  font-weight: 650;
+}
+.workspace[_ngcontent-ng-c2022687334]   div[_ngcontent-ng-c2022687334]    > span[_ngcontent-ng-c2022687334], 
+.profile[_ngcontent-ng-c2022687334]   div[_ngcontent-ng-c2022687334]    > span[_ngcontent-ng-c2022687334] {
+  display: block;
+  font-size: 10px;
+  color: var(--ink-secondary);
+  margin-top: 4px;
+}
+.workspace-dots[_ngcontent-ng-c2022687334] {
+  margin-left: auto;
+  color: var(--ink-secondary);
+}
+.nav-label[_ngcontent-ng-c2022687334] {
+  font-size: 9px;
+  letter-spacing: 1.1px;
+  color: var(--ink-secondary);
+  font-weight: 650;
+  padding: 0 12px;
+  margin-bottom: 12px;
+}
+nav[_ngcontent-ng-c2022687334] {
+  display: grid;
+  gap: 5px;
+}
+nav[_ngcontent-ng-c2022687334]   a[_ngcontent-ng-c2022687334] {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  color: #526174;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 550;
+}
+nav[_ngcontent-ng-c2022687334]   a[_ngcontent-ng-c2022687334]:hover {
+  background: #f8fafc;
+}
+nav[_ngcontent-ng-c2022687334]   a.active[_ngcontent-ng-c2022687334] {
+  background: #edf6fb;
+  color: var(--brand-cobalt);
+}
+nav[_ngcontent-ng-c2022687334]   app-icon[_ngcontent-ng-c2022687334] {
+  width: 17px;
+  height: 17px;
+}
+.nav-count[_ngcontent-ng-c2022687334] {
+  margin-left: auto;
+  font-size: 10px;
+  background: white;
+  border: 1px solid #d5e5ef;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.sidebar-bottom[_ngcontent-ng-c2022687334] {
+  margin-top: auto;
+}
+.assistant-note[_ngcontent-ng-c2022687334] {
+  margin: 24px 0;
+  background: #f8fafc;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 16px;
+}
+.assistant-note[_ngcontent-ng-c2022687334]   app-icon[_ngcontent-ng-c2022687334] {
+  color: var(--brand-cobalt);
+  margin-bottom: 10px;
+}
+.assistant-note[_ngcontent-ng-c2022687334]   strong[_ngcontent-ng-c2022687334] {
+  display: block;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.assistant-note[_ngcontent-ng-c2022687334]   p[_ngcontent-ng-c2022687334] {
+  font-size: 11px;
+  color: var(--ink-secondary);
+  line-height: 1.8;
+  margin: 8px 0 16px;
+}
+.assistant-note[_ngcontent-ng-c2022687334]    > span[_ngcontent-ng-c2022687334] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 8px;
+  letter-spacing: .8px;
+  font-weight: 650;
+  color: #4b6474;
+}
+.assistant-note[_ngcontent-ng-c2022687334]   i[_ngcontent-ng-c2022687334] {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--status-resolved);
+}
+.profile[_ngcontent-ng-c2022687334] {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 18px 0;
+  border-top: 1px solid var(--border-soft);
+}
+.profile-check[_ngcontent-ng-c2022687334] {
+  color: var(--status-resolved);
+  font-size: 8px;
+  margin-left: auto;
+  margin-right: 8px;
+}
+.sidebar-backdrop[_ngcontent-ng-c2022687334] {
+  position: fixed;
+  inset: 0;
+  background: rgb(15 23 42 / .4);
+  border: 0;
+  z-index: 35;
+}
+@media (max-width: 800px) {
+  .sidebar[_ngcontent-ng-c2022687334] {
+    transform: translateX(-100%);
+  }
+  .sidebar.mobile-open[_ngcontent-ng-c2022687334] {
+    transform: translateX(0);
+  }
+}
+/*# sourceMappingURL=/sidebar.component.css.map */</style><style ng-app-id="ng">
+.topbar[_ngcontent-ng-c2658151838] {
+  height: 72px;
+  border-bottom: 1px solid var(--border);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 36px;
+}
+.breadcrumb[_ngcontent-ng-c2658151838] {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 11px;
+}
+.breadcrumb[_ngcontent-ng-c2658151838]   a[_ngcontent-ng-c2658151838] {
+  color: var(--ink-secondary);
+  text-decoration: none;
+}
+.breadcrumb[_ngcontent-ng-c2658151838]    > span[_ngcontent-ng-c2658151838] {
+  color: #94a3b8;
+}
+.breadcrumb[_ngcontent-ng-c2658151838]   strong[_ngcontent-ng-c2658151838] {
+  font-weight: 550;
+}
+.global-search[_ngcontent-ng-c2658151838] {
+  margin-left: auto;
+  width: 260px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  padding: 7px 9px;
+  background: #f8fafc;
+}
+.global-search[_ngcontent-ng-c2658151838]   app-icon[_ngcontent-ng-c2658151838] {
+  width: 15px;
+  height: 15px;
+}
+.global-search[_ngcontent-ng-c2658151838]   input[_ngcontent-ng-c2658151838] {
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  min-width: 0;
+  font-size: 11px;
+}
+.global-search[_ngcontent-ng-c2658151838]   kbd[_ngcontent-ng-c2658151838] {
+  font-size: 10px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0 4px;
+}
+.environment[_ngcontent-ng-c2658151838] {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.environment[_ngcontent-ng-c2658151838]   i[_ngcontent-ng-c2658151838] {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #15803d;
+}
+.header-avatar[_ngcontent-ng-c2658151838] {
+  width: 29px;
+  height: 29px;
+  font-size: 10px;
+}
+.mobile-menu[_ngcontent-ng-c2658151838] {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .environment[_ngcontent-ng-c2658151838] {
+    display: none;
+  }
+  .topbar[_ngcontent-ng-c2658151838] {
+    padding: 0 24px;
+  }
+}
+@media (max-width: 800px) {
+  .mobile-menu[_ngcontent-ng-c2658151838] {
+    display: flex;
+  }
+  .topbar[_ngcontent-ng-c2658151838] {
+    padding: 0 18px;
+    gap: 12px;
+    height: 62px;
+  }
+  .global-search[_ngcontent-ng-c2658151838] {
+    width: 180px;
+  }
+  .header-avatar[_ngcontent-ng-c2658151838] {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .breadcrumb[_ngcontent-ng-c2658151838] {
+    display: none;
+  }
+  .global-search[_ngcontent-ng-c2658151838] {
+    width: auto;
+    flex: 1;
+  }
+}
+/*# sourceMappingURL=/header.component.css.map */</style><style ng-app-id="ng">
+[_nghost-ng-c1504794429] {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+svg[_ngcontent-ng-c1504794429] {
+  width: 100%;
+  height: 100%;
+}
+/*# sourceMappingURL=/icon.component.css.map */</style><style ng-app-id="ng">
+.detail-header[_ngcontent-ng-c3384712124] {
+  margin-bottom: 26px;
+}
+.detail-context[_ngcontent-ng-c3384712124] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-secondary);
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+.ticket-code[_ngcontent-ng-c3384712124] {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.detail-separator[_ngcontent-ng-c3384712124] {
+  color: #cbd5e1;
+}
+.detail-title-row[_ngcontent-ng-c3384712124] {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.detail-title-row[_ngcontent-ng-c3384712124]   h1[_ngcontent-ng-c3384712124] {
+  font-size: 25px;
+  max-width: 780px;
+}
+.detail-actions[_ngcontent-ng-c3384712124] {
+  display: flex;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.delete-button[_ngcontent-ng-c3384712124] {
+  border: 1px solid var(--border);
+  background: white;
+}
+.delete-button[_ngcontent-ng-c3384712124]:hover {
+  color: var(--priority-critical);
+}
+.detail-badges[_ngcontent-ng-c3384712124] {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+.detail-badges[_ngcontent-ng-c3384712124]   app-icon[_ngcontent-ng-c3384712124] {
+  width: 11px;
+  height: 11px;
+}
+.detail-layout[_ngcontent-ng-c3384712124] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  align-items: start;
+}
+.detail-main[_ngcontent-ng-c3384712124], 
+.detail-aside[_ngcontent-ng-c3384712124] {
+  display: grid;
+  gap: 24px;
+}
+.description-text[_ngcontent-ng-c3384712124] {
+  padding: 24px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.conversation-body[_ngcontent-ng-c3384712124] {
+  padding: 24px;
+}
+.conversation-card[_ngcontent-ng-c3384712124]   .section-heading[_ngcontent-ng-c3384712124]    > app-icon[_ngcontent-ng-c3384712124] {
+  width: 16px;
+  height: 16px;
+  color: var(--ink-secondary);
+}
+.comment-count[_ngcontent-ng-c3384712124] {
+  font-size: 10px;
+  padding: 2px 6px;
+  margin-left: 5px;
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  color: var(--ink-secondary);
+  font-weight: 400;
+}
+.comment[_ngcontent-ng-c3384712124] {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.comment[_ngcontent-ng-c3384712124]    > div[_ngcontent-ng-c3384712124] {
+  min-width: 0;
+  flex: 1;
+}
+.comment-meta[_ngcontent-ng-c3384712124] {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 3px 0 9px;
+  flex-wrap: wrap;
+}
+.comment-meta[_ngcontent-ng-c3384712124]   strong[_ngcontent-ng-c3384712124] {
+  font-size: 11px;
+  font-weight: 600;
+}
+.comment-meta[_ngcontent-ng-c3384712124]   time[_ngcontent-ng-c3384712124] {
+  font-size: 9px;
+  color: var(--ink-secondary);
+}
+.comment[_ngcontent-ng-c3384712124]   p[_ngcontent-ng-c3384712124] {
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #435369;
+}
+.no-comments[_ngcontent-ng-c3384712124] {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  padding-bottom: 16px;
+}
+.comment-form[_ngcontent-ng-c3384712124] {
+  padding-top: 22px;
+  border-top: 1px solid var(--border-soft);
+}
+.comment-form-footer[_ngcontent-ng-c3384712124] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.comment-form-footer[_ngcontent-ng-c3384712124]    > span[_ngcontent-ng-c3384712124] {
+  font-size: 9px;
+  color: var(--ink-secondary);
+}
+.timeline-body[_ngcontent-ng-c3384712124] {
+  padding: 24px 24px 0;
+}
+.properties-body[_ngcontent-ng-c3384712124] {
+  padding: 22px;
+}
+.properties-body[_ngcontent-ng-c3384712124]   .field[_ngcontent-ng-c3384712124]:last-of-type {
+  margin-bottom: 0;
+}
+.properties-card[_ngcontent-ng-c3384712124]   .section-heading[_ngcontent-ng-c3384712124]   app-icon[_ngcontent-ng-c3384712124] {
+  height: 16px;
+  width: 16px;
+  color: var(--ink-secondary);
+}
+.metadata[_ngcontent-ng-c3384712124] {
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-soft);
+}
+.metadata[_ngcontent-ng-c3384712124]    > div[_ngcontent-ng-c3384712124] {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+  padding: 9px 0;
+  font-size: 10px;
+}
+.metadata[_ngcontent-ng-c3384712124]   dt[_ngcontent-ng-c3384712124] {
+  color: var(--ink-secondary);
+  flex-shrink: 0;
+}
+.metadata[_ngcontent-ng-c3384712124]   dd[_ngcontent-ng-c3384712124] {
+  margin: 0;
+  text-align: right;
+}
+.detail-aside[_ngcontent-ng-c3384712124] {
+  position: sticky;
+  top: 24px;
+}
+@media (max-width: 1150px) {
+  .detail-layout[_ngcontent-ng-c3384712124] {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 16px;
+  }
+}
+@media (max-width: 1000px) {
+  .detail-layout[_ngcontent-ng-c3384712124] {
+    grid-template-columns: 1fr;
+  }
+  .detail-aside[_ngcontent-ng-c3384712124] {
+    position: static;
+    grid-row: 1;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 16px;
+  }
+  .detail-title-row[_ngcontent-ng-c3384712124]   h1[_ngcontent-ng-c3384712124] {
+    font-size: 23px;
+  }
+}
+@media (max-width: 600px) {
+  .detail-aside[_ngcontent-ng-c3384712124] {
+    grid-template-columns: 1fr;
+  }
+  .detail-title-row[_ngcontent-ng-c3384712124] {
+    flex-wrap: wrap;
+  }
+  .detail-title-row[_ngcontent-ng-c3384712124]   h1[_ngcontent-ng-c3384712124] {
+    font-size: 22px;
+  }
+  .comment-form-footer[_ngcontent-ng-c3384712124] {
+    align-items: flex-end;
+  }
+  .comment-form-footer[_ngcontent-ng-c3384712124]    > span[_ngcontent-ng-c3384712124] {
+    max-width: 130px;
+  }
+  .detail-main[_ngcontent-ng-c3384712124], 
+   .detail-aside[_ngcontent-ng-c3384712124] {
+    gap: 18px;
+  }
+  .conversation-body[_ngcontent-ng-c3384712124], 
+   .description-text[_ngcontent-ng-c3384712124], 
+   .timeline-body[_ngcontent-ng-c3384712124] {
+    padding: 20px;
+  }
+}
+/*# sourceMappingURL=/ticket-detail.page.css.map */</style><style ng-app-id="ng">
+.timeline[_ngcontent-ng-c115124406] {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.timeline[_ngcontent-ng-c115124406]   li[_ngcontent-ng-c115124406] {
+  display: flex;
+  gap: 12px;
+  padding: 0 0 24px;
+  position: relative;
+}
+.timeline[_ngcontent-ng-c115124406]   li[_ngcontent-ng-c115124406]:not(:last-child):before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 28px;
+  bottom: 0;
+  border-left: 1px solid var(--border);
+}
+.timeline-dot[_ngcontent-ng-c115124406] {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  background: var(--surface-canvas);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--ink-secondary);
+  font-size: 13px;
+}
+.timeline[_ngcontent-ng-c115124406]   p[_ngcontent-ng-c115124406] {
+  margin: 2px 0 6px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.activity-label[_ngcontent-ng-c115124406], 
+time[_ngcontent-ng-c115124406] {
+  color: var(--ink-secondary);
+  font-size: 11px;
+}
+.activity-content[_ngcontent-ng-c115124406] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+details[_ngcontent-ng-c115124406] {
+  font-size: 11px;
+  margin: 8px 0;
+}
+summary[_ngcontent-ng-c115124406] {
+  cursor: pointer;
+}
+pre[_ngcontent-ng-c115124406] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--surface-canvas);
+  padding: 10px;
+}
+/*# sourceMappingURL=/activity-timeline.component.css.map */</style><style ng-app-id="ng">
+.ai-panel[_ngcontent-ng-c2366911169] {
+  padding: 24px;
+  border-top: 3px solid var(--brand-cobalt);
+}
+.ai-heading[_ngcontent-ng-c2366911169] {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.ai-heading[_ngcontent-ng-c2366911169]   h2[_ngcontent-ng-c2366911169] {
+  font-size: 15px;
+  margin: 0 0 4px;
+}
+.ai-heading[_ngcontent-ng-c2366911169]   p[_ngcontent-ng-c2366911169] {
+  font-size: 11px;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+.ai-icon[_ngcontent-ng-c2366911169] {
+  color: var(--brand-cobalt);
+  background: #eaf4fa;
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+}
+.btn-ai[_ngcontent-ng-c2366911169] {
+  width: 100%;
+  justify-content: center;
+  color: var(--brand-cobalt);
+  background: #f0f8fc;
+  border-color: #b8d5e5;
+  margin: 6px 0;
+}
+.ai-result[_ngcontent-ng-c2366911169] {
+  border-top: 1px solid var(--border-soft);
+  margin-top: 20px;
+  padding-top: 20px;
+}
+.ai-result[_ngcontent-ng-c2366911169]   p[_ngcontent-ng-c2366911169], 
+.ai-result[_ngcontent-ng-c2366911169]   li[_ngcontent-ng-c2366911169] {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.ai-result[_ngcontent-ng-c2366911169]   ol[_ngcontent-ng-c2366911169] {
+  padding-left: 20px;
+}
+.ai-result[_ngcontent-ng-c2366911169]   li[_ngcontent-ng-c2366911169] {
+  padding: 5px 0;
+}
+.ai-result[_ngcontent-ng-c2366911169]   h3[_ngcontent-ng-c2366911169] {
+  font-size: 13px;
+  margin-top: 22px;
+}
+.suggestion-tags[_ngcontent-ng-c2366911169] {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+/*# sourceMappingURL=/ai-assistant-panel.component.css.map */</style></head><body><!--nghm--><script type="text/javascript" id="ng-event-dispatch-contract">(()=>{function p(t,n,r,o,e,i,f,m){return{eventType:t,event:n,targetElement:r,eic:o,timeStamp:e,eia:i,eirp:f,eiack:m}}function u(t){let n=[],r=e=>{n.push(e)};return{c:t,q:n,et:[],etc:[],d:r,h:e=>{r(p(e.type,e,e.target,t,Date.now()))}}}function s(t,n,r){for(let o=0;o<n.length;o++){let e=n[o];(r?t.etc:t.et).push(e),t.c.addEventListener(e,t.h,r)}}function c(t,n,r,o,e=window){let i=u(t);e._ejsas||(e._ejsas={}),e._ejsas[n]=i,s(i,r),s(i,o,!0)}window.__jsaction_bootstrap=c;})();
+</script><script>window.__jsaction_bootstrap(document.body,"ng",["click","submit","input","compositionstart","compositionend","change"],["blur"]);</script><app-root ng-version="21.2.26" _nghost-ng-c527138652="" ngh="6" ng-server-context="ssr"><a _ngcontent-ng-c527138652="" href="#main-content" class="skip-link">Skip to main content</a><app-sidebar _ngcontent-ng-c527138652="" _nghost-ng-c2022687334="" ngh="1"><aside _ngcontent-ng-c2022687334="" aria-label="Workspace navigation" class="sidebar"><a _ngcontent-ng-c2022687334="" routerlink="/dashboard" class="brand" href="/dashboard" jsaction="click:;"><span _ngcontent-ng-c2022687334="" class="brand-mark"><app-icon _ngcontent-ng-c2022687334="" name="headset" _nghost-ng-c1504794429="" ngh="0"><svg _ngcontent-ng-c1504794429="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path _ngcontent-ng-c1504794429="" d="M4 14v-3a8 8 0 0 1 16 0v7c0 3-3 3-6 3 M4 12h4v7H4z M16 12h4v7h-4z"></path></svg></app-icon></span><span _ngcontent-ng-c2022687334="">SupportDesk<span _ngcontent-ng-c2022687334="" class="brand-ai">AI</span></span></a><div _ngcontent-ng-c2022687334="" class="workspace"><span _ngcontent-ng-c2022687334="" class="workspace-mark">S</span><div _ngcontent-ng-c2022687334=""><strong _ngcontent-ng-c2022687334="">Support workspace</strong><span _ngcontent-ng-c2022687334="">Team workspace</span></div><span _ngcontent-ng-c2022687334="" aria-hidden="true" class="workspace-dots">⌄</span></div><span _ngcontent-ng-c2022687334="" class="nav-label">WORKSPACE</span><nav _ngcontent-ng-c2022687334=""><a _ngcontent-ng-c2022687334="" routerlink="/dashboard" routerlinkactive="active" href="/dashboard" class="" jsaction="click:;"><app-icon _ngcontent-ng-c2022687334="" name="dashboard" _nghost-ng-c1504794429="" ngh="0"><svg _ngcontent-ng-c1504794429="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path _ngcontent-ng-c1504794429="" d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"></path></svg></app-icon>Overview</a><a _ngcontent-ng-c2022687334="" routerlink="/tickets" routerlinkactive="active" href="/tickets" class="" jsaction="click:;"><app-icon _ngcontent-ng-c2022687334="" name="ticket" _nghost-ng-c1504794429="" ngh="0"><svg _ngcontent-ng-c1504794429="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path _ngcontent-ng-c1504794429="" d="M4 5h16v5a2 2 0 0 0 0 4v5H4v-5a2 2 0 0 0 0-4V5z M15 5v3m0 3v2m0 3v3"></path></svg></app-icon>All tickets <span _ngcontent-ng-c2022687334="" class="nav-count">19</span></a><a _ngcontent-ng-c2022687334="" routerlink="/tickets/new" routerlinkactive="active" href="/tickets/new" class="" jsaction="click:;"><app-icon _ngcontent-ng-c2022687334="" name="plus" _nghost-ng-c1504794429="" ngh="0"><svg _ngcontent-ng-c1504794429="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path _ngcontent-ng-c1504794429="" d="M12 5v14M5 12h14"></path></svg></app-icon>Create ticket</a></nav><div _ngcontent-ng-c2022687334="" class="sidebar-bottom"><div _ngcontent-ng-c2022687334="" class="assistant-note"><app-icon _ngcontent-ng-c2022687334="" name="spark" _nghost-ng-c1504794429="" ngh="0"><svg _ngcontent-ng-c1504794429="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path _ngcontent-ng-c1504794429="" d="m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3z M20 2v4m-2-2h4"></path></svg></app-icon><strong _ngcontent-ng-c2022687334="">Your team's extra pair of hands.</strong><p _ngcontent-ng-c2022687334="">Thoughtful AI assistance.<br _ngcontent-ng-c2022687334="">You stay in control.</p><span _ngcontent-ng-c2022687334="">MOCK AI ENABLED <i _ngcontent-ng-c2022687334=""></i></span></div><div _ngcontent-ng-c2022687334="" class="profile"><span _ngcontent-ng-c2022687334="" class="avatar">AM</span><div _ngcontent-ng-c2022687334=""><strong _ngcontent-ng-c2022687334="">Alex Morgan</strong><span _ngcontent-ng-c2022687334="">Workspace admin</span></div><span _ngcontent-ng-c2022687334="" aria-label="Active" class="profile-check">●</span></div></div></aside><!--container--></app-sidebar><div _ngcontent-ng-c527138652="" class="app-main"><app-header _ngcontent-ng-c527138652="" _nghost-ng-c2658151838="" ngh="0"><header _ngcontent-ng-c2658151838="" class="topbar"><button _ngcontent-ng-c2658151838="" aria-label="Open navigation" class="icon-btn mobile-menu" jsaction="click:;"><app-icon _ngcontent-ng-c2658151838="" name="menu" _nghost-ng-c1504794429="" ngh="0"><svg _ngcontent-ng-c1504794429="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path _ngcontent-ng-c1504794429="" d="M4 6h16M4 12h16M4 18h16"></path></svg></app-icon></button><div _ngcontent-ng-c2658151838="" class="breadcrumb"><a _ngcontent-ng-c2658151838="" routerlink="/dashboard" href="/dashboard" jsaction="click:;">Workspace</a><span _ngcontent-ng-c2658151838="">/</span><strong _ngcontent-ng-c2658151838="">Tickets</strong></div><form _ngcontent-ng-c2658151838="" class="global-search" jsaction="submit:;"><app-icon _ngcontent-ng-c2658151838="" name="search" _nghost-ng-c1504794429="" ngh="0"><svg _ngcontent-ng-c1504794429="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path _ngcontent-ng-c1504794429="" d="M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"></path></svg></app-icon><input _ngcontent-ng-c2658151838="" aria-label="Search all tickets by title or ID" placeholder="Search tickets…" value="" jsaction="input:;"><kbd _ngcontent-ng-c2658151838="">↵</kbd></form><span _ngcontent-ng-c2658151838="" class="environment"><i _ngcontent-ng-c2658151838=""></i> Team workspace</span><span _ngcontent-ng-c2658151838="" aria-label="Alex Morgan" class="avatar header-avatar">AM</span></header></app-header><main _ngcontent-ng-c527138652="" id="main-content" tabindex="-1"><router-outlet _ngcontent-ng-c527138652=""></router-outlet><app-ticket-detail _nghost-ng-c3384712124="" ngh="5"><a _ngcontent-ng-c3384712124="" routerlink="/tickets" class="back-link" href="/tickets" jsaction="click:;"><app-icon _ngcontent-ng-c3384712124="" name="back" _nghost-ng-c1504794429="" ngh="0"><svg _ngcontent-ng-c1504794429="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path _ngcontent-ng-c1504794429="" d="M19 12H5m6-6-6 6 6 6"></path></svg></app-icon>Back to all tickets</a><app-state-banner _ngcontent-ng-c3384712124="" ngh="2"><!--container--><!--container--></app-state-banner><div _ngcontent-ng-c3384712124="" class="detail-header"><div _ngcontent-ng-c3384712124="" class="detail-context"><span _ngcontent-ng-c3384712124="" class="ticket-code">SUP-1001</span><span _ngcontent-ng-c3384712124="" class="detail-separator">/</span><span _ngcontent-ng-c3384712124="">Technical Issue</span></div><div _ngcontent-ng-c3384712124="" class="detail-title-row"><h1 _ngcontent-ng-c3384712124="">Payment gateway failing for all customers</h1><div _ngcontent-ng-c3384712124="" class="detail-actions"><a _ngcontent-ng-c3384712124="" class="btn" href="/tickets/SUP-1001/edit" jsaction="click:;"><app-icon _ngcontent-ng-c3384712124="" name="edit" _nghost-ng-c1504794429="" ngh="0"><svg _ngcontent-ng-c1504794429="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path _ngcontent-ng-c1504794429="" d="m14 5 5 5M4 20l5-1L20 8l-5-5L4 14v6z"></path></svg></app-icon>Edit ticket</a><button _ngcontent-ng-c3384712124="" aria-label="Delete ticket" class="icon-btn delete-button" jsaction="click:;"><app-icon _ngcontent-ng-c3384712124="" name="trash" _nghost-ng-c1504794429="" ngh="0"><svg _ngcontent-ng-c1504794429="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path _ngcontent-ng-c1504794429="" d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"></path></svg></app-icon></button></div></div><div _ngcontent-ng-c3384712124="" class="detail-badges"><app-status-badge _ngcontent-ng-c3384712124="" ngh="0"><span class="badge status-open"><span aria-hidden="true" class="status-dot"></span>Open</span></app-status-badge><app-priority-badge _ngcontent-ng-c3384712124="" ngh="0"><span class="badge priority-critical"><span aria-hidden="true">⏫</span> Critical</span></app-priority-badge><span _ngcontent-ng-c3384712124="" class="badge priority-critical"><app-icon _ngcontent-ng-c3384712124="" name="clock" _nghost-ng-c1504794429="" ngh="0"><svg _ngcontent-ng-c1504794429="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path _ngcontent-ng-c1504794429="" d="M12 8v5l3 2 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"></path></svg></app-icon>Overdue</span><!--container--></div></div><div _ngcontent-ng-c3384712124="" class="detail-layout"><div _ngcontent-ng-c3384712124="" class="detail-main"><section _ngcontent-ng-c3384712124="" class="card description-card"><div _ngcontent-ng-c3384712124="" class="section-heading"><h2 _ngcontent-ng-c3384712124="">Description</h2><span _ngcontent-ng-c3384712124="" class="small muted">Created Nov 29, 2026</span></div><p _ngcontent-ng-c3384712124="" class="description-text">Customers receive a 502 error during checkout. Payment failure affects all customers in production; orders cannot be completed.</p></section><section _ngcontent-ng-c3384712124="" class="card conversation-card"><div _ngcontent-ng-c3384712124="" class="section-heading"><h2 _ngcontent-ng-c3384712124="">Conversation <span _ngcontent-ng-c3384712124="" class="comment-count">1</span></h2><app-icon _ngcontent-ng-c3384712124="" name="users" _nghost-ng-c1504794429="" ngh="0"><svg _ngcontent-ng-c1504794429="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path _ngcontent-ng-c1504794429="" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75"></path></svg></app-icon></div><div _ngcontent-ng-c3384712124="" class="conversation-body"><article _ngcontent-ng-c3384712124="" class="comment"><span _ngcontent-ng-c3384712124="" class="avatar">A</span><div _ngcontent-ng-c3384712124=""><div _ngcontent-ng-c3384712124="" class="comment-meta"><strong _ngcontent-ng-c3384712124="">Alex Morgan</strong><time _ngcontent-ng-c3384712124="" datetime="2026-11-29T09:24:33.135Z">Nov 29, 09:24 UTC</time></div><p _ngcontent-ng-c3384712124="">Investigating this issue. I will share an update after reproducing the reported behavior.</p></div></article><!--container--><!--container--><form _ngcontent-ng-c3384712124="" novalidate="" class="comment-form" jsaction="submit:;"><label _ngcontent-ng-c3384712124="" for="comment-content">Add to the conversation</label><textarea _ngcontent-ng-c3384712124="" id="comment-content" rows="4" maxlength="10000" placeholder="Share an update, ask a question, or document a solution…" class="ng-untouched ng-pristine ng-invalid" jsaction="input:;blur:;compositionstart:;compositionend:;"></textarea><div _ngcontent-ng-c3384712124="" class="comment-form-footer"><span _ngcontent-ng-c3384712124="">Visible to your team · 0 / 10,000</span><button _ngcontent-ng-c3384712124="" type="submit" class="btn btn-primary" disabled=""><app-icon _ngcontent-ng-c3384712124="" name="arrow" _nghost-ng-c1504794429="" ngh="0"><svg _ngcontent-ng-c1504794429="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path _ngcontent-ng-c1504794429="" d="M5 12h14m-6-6 6 6-6 6"></path></svg></app-icon>Post comment</button></div></form></div></section><section _ngcontent-ng-c3384712124="" class="card timeline-card"><div _ngcontent-ng-c3384712124="" class="section-heading"><h2 _ngcontent-ng-c3384712124="">Activity timeline</h2><span _ngcontent-ng-c3384712124="" class="small muted">Complete audit history</span></div><div _ngcontent-ng-c3384712124="" class="timeline-body"><app-activity-timeline _ngcontent-ng-c3384712124="" _nghost-ng-c115124406="" ngh="3"><ol _ngcontent-ng-c115124406="" class="timeline"><li _ngcontent-ng-c115124406=""><span _ngcontent-ng-c115124406="" aria-hidden="true" class="timeline-dot">↗</span><div _ngcontent-ng-c115124406=""><p _ngcontent-ng-c115124406=""><strong _ngcontent-ng-c115124406="">Alex Morgan</strong><span _ngcontent-ng-c115124406="" class="activity-label">comment</span></p><p _ngcontent-ng-c115124406="" class="activity-content">Investigating this issue. I will share an update after reproducing the reported behavior.</p><!--container--><time _ngcontent-ng-c115124406="" datetime="2026-11-29T09:24:33.135Z">Nov 29, 2026 · 09:24 UTC</time></div></li><li _ngcontent-ng-c115124406=""><span _ngcontent-ng-c115124406="" aria-hidden="true" class="timeline-dot">+</span><div _ngcontent-ng-c115124406=""><p _ngcontent-ng-c115124406=""><strong _ngcontent-ng-c115124406="">Alex Morgan</strong><span _ngcontent-ng-c115124406="" class="activity-label">created</span></p><p _ngcontent-ng-c115124406="" class="activity-content">Created this ticket</p><!--container--><time _ngcontent-ng-c115124406="" datetime="2026-11-29T09:22:33.135Z">Nov 29, 2026 · 09:22 UTC</time></div></li><!--container--></ol></app-activity-timeline></div></section></div><aside _ngcontent-ng-c3384712124="" class="detail-aside"><section _ngcontent-ng-c3384712124="" class="card properties-card"><div _ngcontent-ng-c3384712124="" class="section-heading"><h2 _ngcontent-ng-c3384712124="">Ticket properties</h2><app-icon _ngcontent-ng-c3384712124="" name="filter" _nghost-ng-c1504794429="" ngh="0"><svg _ngcontent-ng-c1504794429="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path _ngcontent-ng-c1504794429="" d="M4 6h16M7 12h10M10 18h4 M8 4v4M16 10v4M12 16v4"></path></svg></app-icon></div><div _ngcontent-ng-c3384712124="" class="properties-body"><div _ngcontent-ng-c3384712124="" class="field"><label _ngcontent-ng-c3384712124="" for="detail-status">Status</label><select _ngcontent-ng-c3384712124="" id="detail-status" jsaction="change:;"><option _ngcontent-ng-c3384712124="" value="Open">Open</option><option _ngcontent-ng-c3384712124="" value="In Progress">In Progress</option><option _ngcontent-ng-c3384712124="" value="Resolved">Resolved</option><option _ngcontent-ng-c3384712124="" value="Closed">Closed</option><!--container--></select></div><div _ngcontent-ng-c3384712124="" class="field"><label _ngcontent-ng-c3384712124="" for="detail-assignee">Assigned to</label><select _ngcontent-ng-c3384712124="" id="detail-assignee" jsaction="change:;"><option _ngcontent-ng-c3384712124="" value="">Unassigned</option><option _ngcontent-ng-c3384712124="" value="10000000-0000-4000-8000-000000000001">Alex Morgan</option><option _ngcontent-ng-c3384712124="" value="10000000-0000-4000-8000-000000000005">Daniel Kim</option><option _ngcontent-ng-c3384712124="" value="10000000-0000-4000-8000-000000000003">James Wilson</option><option _ngcontent-ng-c3384712124="" value="10000000-0000-4000-8000-000000000002">Priya Sharma</option><option _ngcontent-ng-c3384712124="" value="10000000-0000-4000-8000-000000000004">Sofia Chen</option><!--container--></select></div><dl _ngcontent-ng-c3384712124="" class="metadata"><div _ngcontent-ng-c3384712124=""><dt _ngcontent-ng-c3384712124="">Category</dt><dd _ngcontent-ng-c3384712124="">Technical Issue</dd></div><div _ngcontent-ng-c3384712124=""><dt _ngcontent-ng-c3384712124="">Priority</dt><dd _ngcontent-ng-c3384712124="">Critical</dd></div><div _ngcontent-ng-c3384712124=""><dt _ngcontent-ng-c3384712124="">Created</dt><dd _ngcontent-ng-c3384712124="">Nov 29, 2026 · 09:22 UTC</dd></div><div _ngcontent-ng-c3384712124=""><dt _ngcontent-ng-c3384712124="">Updated</dt><dd _ngcontent-ng-c3384712124="">Nov 30, 2026 · 09:22 UTC</dd></div><div _ngcontent-ng-c3384712124=""><dt _ngcontent-ng-c3384712124="">Due date</dt><dd _ngcontent-ng-c3384712124="" class="overdue-text">Nov 28, 2026</dd></div></dl></div></section><app-ai-assistant-panel _ngcontent-ng-c3384712124="" _nghost-ng-c2366911169="" ngh="4"><section _ngcontent-ng-c2366911169="" class="card ai-panel"><div _ngcontent-ng-c2366911169="" class="ai-heading"><span _ngcontent-ng-c2366911169="" class="ai-icon"><app-icon _ngcontent-ng-c2366911169="" name="spark" _nghost-ng-c1504794429="" ngh="0"><svg _ngcontent-ng-c1504794429="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path _ngcontent-ng-c1504794429="" d="m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3z M20 2v4m-2-2h4"></path></svg></app-icon></span><div _ngcontent-ng-c2366911169=""><h2 _ngcontent-ng-c2366911169="">Resolution advisor</h2><p _ngcontent-ng-c2366911169="">Deterministic mock AI · No external API</p></div></div><p _ngcontent-ng-c2366911169="" class="muted">Get a practical starting point for resolving this issue.</p><button _ngcontent-ng-c2366911169="" class="btn btn-ai" jsaction="click:;"><app-icon _ngcontent-ng-c2366911169="" name="spark" _nghost-ng-c1504794429="" ngh="0"><svg _ngcontent-ng-c1504794429="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path _ngcontent-ng-c1504794429="" d="m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3z M20 2v4m-2-2h4"></path></svg></app-icon>Generate resolution advice</button><!--container--><!--container--><!--container--></section></app-ai-assistant-panel></aside></div><!--container--><!--container--><!--container--></app-ticket-detail><!--container--></main><footer _ngcontent-ng-c527138652="" class="app-footer"><span _ngcontent-ng-c527138652="">SupportDesk AI <span _ngcontent-ng-c527138652="" class="footer-divider">/</span> A clearer path to resolution.</span><span _ngcontent-ng-c527138652="">Built for people. Assisted by AI.</span></footer></div></app-root><script src="main.js" type="module"></script>
+<link rel="modulepreload" href="chunk-QFHIBGUV.js">
+<link rel="modulepreload" href="chunk-WMY4BELY.js">
+<link rel="modulepreload" href="chunk-KJPAY56K.js">
+<link rel="modulepreload" href="chunk-BU67HNKB.js">
+<link rel="modulepreload" href="chunk-HPFLJCUM.js">
+
+<script id="ng-state" type="application/json">{"e3af2158d451e7de5e41c11dc55bac089f010e16c9b7bd6cf32b0e920a0543c9":{"b":[{"id":"10000000-0000-4000-8000-000000000001","name":"Alex Morgan","email":"alex@supportdesk.test","role":"ADMIN","avatarInitials":"AM"},{"id":"10000000-0000-4000-8000-000000000005","name":"Daniel Kim","email":"daniel@supportdesk.test","role":"AGENT","avatarInitials":"DK"},{"id":"10000000-0000-4000-8000-000000000003","name":"James Wilson","email":"james@supportdesk.test","role":"AGENT","avatarInitials":"JW"},{"id":"10000000-0000-4000-8000-000000000002","name":"Priya Sharma","email":"priya@supportdesk.test","role":"LEAD","avatarInitials":"PS"},{"id":"10000000-0000-4000-8000-000000000004","name":"Sofia Chen","email":"sofia@supportdesk.test","role":"AGENT","avatarInitials":"SC"}],"h":{},"s":200,"st":"OK","u":"http:\u002F\u002Flocalhost:4200\u002Fapi\u002Fusers","rt":"json"},"ec534c2e37737eb079202587dd686f8898f03f6c593733dc71d057ee76c3452f":{"b":[{"id":"SUP-1023","title":"Payment gateway fails during checkout","description":"Customers are unable to complete payments during checkout. The payment gateway returns a 500 Internal Server Error after submitting payment details. The issue affects both mobile and desktop users and started after the latest deployment. Approximately 40 customers have reported failed transactions. Immediate investigation is required to restore payment functionality.","category":"Technical Issue","priority":"Medium","status":"Open","assignedUserId":null,"createdAt":"2026-11-30T09:33:28.871Z","updatedAt":"2026-11-30T09:33:43.333Z","dueDate":"2026-11-30T00:00:00.000Z","activities":[{"id":"9f5287b9-675a-4df5-b32b-91dfed408cc5","ticketId":"SUP-1023","actorName":"Workspace agent","type":"CREATED","content":"Created this ticket","metadata":{"status":"Open"},"createdAt":"2026-11-30T09:33:28.871Z"},{"id":"5b4a8477-2ba4-4c84-b49f-d1c53ee7b937","ticketId":"SUP-1023","actorName":"Workspace agent","type":"COMMENT","content":"fgdgddhfdfhfdhdfhdhdh","metadata":{},"createdAt":"2026-11-30T09:33:43.336Z"}]},{"id":"SUP-1001","title":"Payment gateway failing for all customers","description":"Customers receive a 502 error during checkout. Payment failure affects all customers in production; orders cannot be completed.","category":"Technical Issue","priority":"Critical","status":"Open","assignedUserId":null,"createdAt":"2026-11-29T09:22:33.135Z","updatedAt":"2026-11-30T09:22:33.135Z","dueDate":"2026-11-28T00:00:00.000Z","activities":[{"id":"0cc549ea-3e3f-4ab1-ac14-87eebaaf4b3d","ticketId":"SUP-1001","actorName":"Alex Morgan","type":"CREATED","content":"Created this ticket","metadata":{"status":"Open"},"createdAt":"2026-11-29T09:22:33.135Z"},{"id":"03f58706-5e10-4743-b487-0ef20956299e","ticketId":"SUP-1001","actorName":"Alex Morgan","type":"COMMENT","content":"Investigating this issue. I will share an update after reproducing the reported behavior.","metadata":{},"createdAt":"2026-11-29T09:24:33.135Z"}]},{"id":"SUP-1002","title":"Dashboard analytics not loading","description":"The analytics dashboard stays on its loading state after selecting the last 30 days. Reproduced in Chrome and Firefox.","category":"Bug Report","priority":"High","status":"In Progress","assignedUserId":"10000000-0000-4000-8000-000000000002","createdAt":"2026-11-28T09:22:33.135Z","updatedAt":"2026-11-30T08:22:33.135Z","dueDate":"2026-12-02T00:00:00.000Z","activities":[{"id":"14aa450c-22c6-4bff-9a7c-490b9ffdee8a","ticketId":"SUP-1002","actorName":"Alex Morgan","type":"CREATED","content":"Created this ticket","metadata":{"status":"Open"},"createdAt":"2026-11-28T09:22:33.135Z"},{"id":"e2287d7d-b12b-407b-af30-fd72ce62abb9","ticketId":"SUP-1002","actorName":"Priya Sharma","type":"ASSIGNMENT_CHANGE","content":"Assigned ticket to a team member","metadata":{"next":"10000000-0000-4000-8000-000000000002","previous":null},"createdAt":"2026-11-28T09:23:33.135Z"},{"id":"b29358e3-f91c-4cf9-82c7-e4152572637a","ticketId":"SUP-1002","actorName":"Priya Sharma","type":"COMMENT","content":"Investigating this issue. I will share an update after reproducing the reported behavior.","metadata":{},"createdAt":"2026-11-28T09:24:33.135Z"}]},{"id":"SUP-1003","title":"Unable to reset account password","description":"Password reset emails are not arriving for verified company accounts. The user has checked their spam folder.","category":"Account Issue","priority":"High","status":"Open","assignedUserId":"10000000-0000-4000-8000-000000000003","createdAt":"2026-11-27T09:22:33.135Z","updatedAt":"2026-11-30T07:22:33.135Z","dueDate":"2026-12-03T00:00:00.000Z","activities":[{"id":"67696bf3-5fad-4f32-96c1-b2ccc77a0645","ticketId":"SUP-1003","actorName":"Alex Morgan","type":"CREATED","content":"Created this ticket","metadata":{"status":"Open"},"createdAt":"2026-11-27T09:22:33.135Z"},{"id":"05e5687d-9d16-49bc-8e41-16c775f892ac","ticketId":"SUP-1003","actorName":"Priya Sharma","type":"ASSIGNMENT_CHANGE","content":"Assigned ticket to a team member","metadata":{"next":"10000000-0000-4000-8000-000000000003","previous":null},"createdAt":"2026-11-27T09:23:33.135Z"},{"id":"844ed0c4-98cd-40bd-a9ef-f050a89f30e3","ticketId":"SUP-1003","actorName":"James Wilson","type":"COMMENT","content":"Investigating this issue. I will share an update after reproducing the reported behavior.","metadata":{},"createdAt":"2026-11-27T09:24:33.135Z"}]},{"id":"SUP-1004","title":"Add bulk export for ticket reports","description":"Our operations team would like a feature to export filtered support tickets as a CSV for weekly reporting.","category":"Feature Request","priority":"Medium","status":"Open","assignedUserId":"10000000-0000-4000-8000-000000000004","createdAt":"2026-11-26T09:22:33.135Z","updatedAt":"2026-11-30T06:22:33.135Z","dueDate":"2026-12-04T00:00:00.000Z","activities":[{"id":"1cc20983-b4e8-4deb-9c90-96fdcf628d4c","ticketId":"SUP-1004","actorName":"Alex Morgan","type":"CREATED","content":"Created this ticket","metadata":{"status":"Open"},"createdAt":"2026-11-26T09:22:33.135Z"},{"id":"8c3deee3-20f9-4d58-9ddd-9b89af471e26","ticketId":"SUP-1004","actorName":"Priya Sharma","type":"ASSIGNMENT_CHANGE","content":"Assigned ticket to a team member","metadata":{"next":"10000000-0000-4000-8000-000000000004","previous":null},"createdAt":"2026-11-26T09:23:33.135Z"},{"id":"0d082b2f-861e-4ce3-be9a-90f4e5c14110","ticketId":"SUP-1004","actorName":"Sofia Chen","type":"COMMENT","content":"Investigating this issue. I will share an update after reproducing the reported behavior.","metadata":{},"createdAt":"2026-11-26T09:24:33.135Z"}]},{"id":"SUP-1005","title":"Mobile navigation overlaps content","description":"A minor visual layout issue causes the navigation menu to overlap the page title on small mobile screens.","category":"Bug Report","priority":"Low","status":"In Progress","assignedUserId":"10000000-0000-4000-8000-000000000005","createdAt":"2026-11-25T09:22:33.135Z","updatedAt":"2026-11-30T05:22:33.135Z","dueDate":"2026-11-28T00:00:00.000Z","activities":[{"id":"8dc851b3-3feb-44de-88e4-20198998c9c2","ticketId":"SUP-1005","actorName":"Alex Morgan","type":"CREATED","content":"Created this ticket","metadata":{"status":"Open"},"createdAt":"2026-11-25T09:22:33.135Z"},{"id":"5dc32aa9-097c-4fe7-b700-78ea24ad0fca","ticketId":"SUP-1005","actorName":"Priya Sharma","type":"ASSIGNMENT_CHANGE","content":"Assigned ticket to a team member","metadata":{"next":"10000000-0000-4000-8000-000000000005","previous":null},"createdAt":"2026-11-25T09:23:33.135Z"},{"id":"d09ea5ce-2626-4889-ba1d-2ad7d20471f6","ticketId":"SUP-1005","actorName":"Daniel Kim","type":"COMMENT","content":"Investigating this issue. I will share an update after reproducing the reported behavior.","metadata":{},"createdAt":"2026-11-25T09:24:33.135Z"}]},{"id":"SUP-1006","title":"Webhook delivery timing out","description":"Outbound webhook requests time out after ten seconds. Multiple integration partners report missing delivery receipts.","category":"Technical Issue","priority":"High","status":"In Progress","assignedUserId":"10000000-0000-4000-8000-000000000001","createdAt":"2026-11-24T09:22:33.135Z","updatedAt":"2026-11-30T04:22:33.135Z","dueDate":"2026-12-01T00:00:00.000Z","activities":[{"id":"ab071f06-993d-40e3-b56b-fb7a21a6e788","ticketId":"SUP-1006","actorName":"Alex Morgan","type":"CREATED","content":"Created this ticket","metadata":{"status":"Open"},"createdAt":"2026-11-24T09:22:33.135Z"},{"id":"5a4a573c-c050-4aaf-bda4-8252eb1d1721","ticketId":"SUP-1006","actorName":"Priya Sharma","type":"ASSIGNMENT_CHANGE","content":"Assigned ticket to a team member","metadata":{"next":"10000000-0000-4000-8000-000000000001","previous":null},"createdAt":"2026-11-24T09:23:33.135Z"},{"id":"68109db5-5ff5-4fe7-9a89-3996fbd7b14d","ticketId":"SUP-1006","actorName":"Alex Morgan","type":"COMMENT","content":"Investigating this issue. I will share an update after reproducing the reported behavior.","metadata":{},"createdAt":"2026-11-24T09:24:33.135Z"}]},{"id":"SUP-1007","title":"How to configure team notifications","description":"Please explain how to configure daily email digests and route notifications to the appropriate support team.","category":"General Support","priority":"Low","status":"Open","assignedUserId":"10000000-0000-4000-8000-000000000002","createdAt":"2026-11-23T09:22:33.135Z","updatedAt":"2026-11-30T03:22:33.135Z","dueDate":"2026-12-02T00:00:00.000Z","activities":[{"id":"839620b4-0e9e-46f3-94a1-c58e61a7658a","ticketId":"SUP-1007","actorName":"Alex Morgan","type":"CREATED","content":"Created this ticket","metadata":{"status":"Open"},"createdAt":"2026-11-23T09:22:33.135Z"},{"id":"18f0ab0a-82be-44b1-8892-51418761a75f","ticketId":"SUP-1007","actorName":"Priya Sharma","type":"ASSIGNMENT_CHANGE","content":"Assigned ticket to a team member","metadata":{"next":"10000000-0000-4000-8000-000000000002","previous":null},"createdAt":"2026-11-23T09:23:33.135Z"},{"id":"de88c510-a326-4ecf-bb35-37d3282b3446","ticketId":"SUP-1007","actorName":"Priya Sharma","type":"COMMENT","content":"Investigating this issue. I will share an update after reproducing the reported behavior.","metadata":{},"createdAt":"2026-11-23T09:24:33.135Z"}]},{"id":"SUP-1008","title":"SSO sign-in fails for new team members","description":"New members are unable to sign in with company SSO. Existing sessions continue working normally.","category":"Account Issue","priority":"High","status":"In Progress","assignedUserId":null,"createdAt":"2026-11-22T09:22:33.135Z","updatedAt":"2026-11-30T02:22:33.135Z","dueDate":"2026-12-03T00:00:00.000Z","activities":[{"id":"a5dfd329-9c6b-4b8b-91e8-f1f4e990087f","ticketId":"SUP-1008","actorName":"Alex Morgan","type":"CREATED","content":"Created this ticket","metadata":{"status":"Open"},"createdAt":"2026-11-22T09:22:33.135Z"},{"id":"3cd69328-ce00-42ff-bd4e-bc83ae3d4eaa","ticketId":"SUP-1008","actorName":"James Wilson","type":"COMMENT","content":"Investigating this issue. I will share an update after reproducing the reported behavior.","metadata":{},"createdAt":"2026-11-22T09:24:33.135Z"}]},{"id":"SUP-1010","title":"Request custom ticket categories","description":"We would like the ability to create custom categories for our internal support workflows and reporting.","category":"Feature Request","priority":"Medium","status":"Open","assignedUserId":"10000000-0000-4000-8000-000000000005","createdAt":"2026-11-20T09:22:33.135Z","updatedAt":"2026-11-30T00:22:33.135Z","dueDate":"2026-12-05T00:00:00.000Z","activities":[{"id":"395e6efa-ea54-4517-b237-1807ff09afb7","ticketId":"SUP-1010","actorName":"Alex Morgan","type":"CREATED","content":"Created this ticket","metadata":{"status":"Open"},"createdAt":"2026-11-20T09:22:33.135Z"},{"id":"533ee4e2-13f4-43ea-97f0-d1f7031149a5","ticketId":"SUP-1010","actorName":"Priya Sharma","type":"ASSIGNMENT_CHANGE","content":"Assigned ticket to a team member","metadata":{"next":"10000000-0000-4000-8000-000000000005","previous":null},"createdAt":"2026-11-20T09:23:33.135Z"},{"id":"6680eb0e-805a-41af-b44e-858aad74aa28","ticketId":"SUP-1010","actorName":"Daniel Kim","type":"COMMENT","content":"Investigating this issue. I will share an update after reproducing the reported behavior.","metadata":{},"createdAt":"2026-11-20T09:24:33.135Z"}]},{"id":"SUP-1018","title":"Session expires during active work","description":"Active agents are unexpectedly signed out while writing a response. Changes are lost when the session expires.","category":"Account Issue","priority":"High","status":"Open","assignedUserId":"10000000-0000-4000-8000-000000000003","createdAt":"2026-11-12T09:22:33.135Z","updatedAt":"2026-11-29T16:22:33.135Z","dueDate":"2026-12-03T00:00:00.000Z","activities":[{"id":"7f502f75-31a2-48b3-a31a-e6a99cd1f626","ticketId":"SUP-1018","actorName":"Alex Morgan","type":"CREATED","content":"Created this ticket","metadata":{"status":"Open"},"createdAt":"2026-11-12T09:22:33.135Z"},{"id":"d435550c-c17b-4176-b425-cd92fc70832a","ticketId":"SUP-1018","actorName":"Priya Sharma","type":"ASSIGNMENT_CHANGE","content":"Assigned ticket to a team member","metadata":{"next":"10000000-0000-4000-8000-000000000003","previous":null},"createdAt":"2026-11-12T09:23:33.135Z"},{"id":"1d5621d6-d288-4991-a87e-5e9f46978dc5","ticketId":"SUP-1018","actorName":"James Wilson","type":"COMMENT","content":"Investigating this issue. I will share an update after reproducing the reported behavior.","metadata":{},"createdAt":"2026-11-12T09:24:33.135Z"}]},{"id":"SUP-1013","title":"Profile avatar fails to upload","description":"Uploading a valid PNG produces an incorrect file type error. The upload works when the same image is saved as JPEG.","category":"Bug Report","priority":"Medium","status":"Resolved","assignedUserId":"10000000-0000-4000-8000-000000000003","createdAt":"2026-10-28T00:00:00.000Z","updatedAt":"2026-11-01T00:00:00.000Z","dueDate":"2026-11-28T00:00:00.000Z","activities":[{"id":"6897bed7-e2f6-4b6c-baa0-9aa92af9e5a8","ticketId":"SUP-1013","actorName":"Alex Morgan","type":"CREATED","content":"Created this ticket","metadata":{"status":"Open"},"createdAt":"2026-10-28T00:00:00.000Z"},{"id":"25802108-0fb5-4cc2-85f4-b7a902f88815","ticketId":"SUP-1013","actorName":"Priya Sharma","type":"ASSIGNMENT_CHANGE","content":"Assigned ticket to a team member","metadata":{"next":"10000000-0000-4000-8000-000000000003","previous":null},"createdAt":"2026-10-28T00:01:00.000Z"},{"id":"27a06573-d721-4400-b091-4c26944361a0","ticketId":"SUP-1013","actorName":"James Wilson","type":"COMMENT","content":"Verified the solution with the customer and confirmed recovery.","metadata":{},"createdAt":"2026-10-28T00:02:00.000Z"},{"id":"0e7b485e-31a0-4387-a5ab-a7babc96298f","ticketId":"SUP-1013","actorName":"Priya Sharma","type":"STATUS_CHANGE","content":"Changed status from In Progress to Resolved","metadata":{"next":"Resolved","previous":"In Progress"},"createdAt":"2026-11-01T00:00:00.000Z"}]},{"id":"SUP-1014","title":"Transfer workspace ownership","description":"The current workspace owner is leaving the organization and needs to transfer ownership to an existing administrator.","category":"Account Issue","priority":"Medium","status":"Closed","assignedUserId":"10000000-0000-4000-8000-000000000004","createdAt":"2026-09-27T00:00:00.000Z","updatedAt":"2026-10-01T00:00:00.000Z","dueDate":"2026-12-04T00:00:00.000Z","activities":[{"id":"27536306-04aa-4ae0-a4b8-49736cb866cb","ticketId":"SUP-1014","actorName":"Alex Morgan","type":"CREATED","content":"Created this ticket","metadata":{"status":"Open"},"createdAt":"2026-09-27T00:00:00.000Z"},{"id":"179207fa-5771-497a-93c7-7329e35643b0","ticketId":"SUP-1014","actorName":"Priya Sharma","type":"ASSIGNMENT_CHANGE","content":"Assigned ticket to a team member","metadata":{"next":"10000000-0000-4000-8000-000000000004","previous":null},"createdAt":"2026-09-27T00:01:00.000Z"},{"id":"0844fc35-a8c2-4588-b764-1f9395be00dd","ticketId":"SUP-1014","actorName":"Sofia Chen","type":"COMMENT","content":"Verified the solution with the customer and confirmed recovery.","metadata":{},"createdAt":"2026-09-27T00:02:00.000Z"},{"id":"e046ff0d-1992-4534-9f2f-2911e5b574ba","ticketId":"SUP-1014","actorName":"Priya Sharma","type":"STATUS_CHANGE","content":"Changed status from In Progress to Resolved","metadata":{"next":"Resolved","previous":"In Progress"},"createdAt":"2026-10-01T00:00:00.000Z"},{"id":"3ce45196-a8ed-4957-8f44-d2a327be3e2a","ticketId":"SUP-1014","actorName":"Alex Morgan","type":"STATUS_CHANGE","content":"Changed status from Resolved to Closed","metadata":{"next":"Closed","previous":"Resolved"},"createdAt":"2026-10-01T00:01:00.000Z"}]},{"id":"SUP-1009","title":"Incorrect totals on monthly invoice","description":"The invoice displays an incorrect subtotal when a discount is applied to more than one subscription.","category":"Bug Report","priority":"Medium","status":"Resolved","assignedUserId":"10000000-0000-4000-8000-000000000004","createdAt":"2026-08-28T00:00:00.000Z","updatedAt":"2026-09-01T00:00:00.000Z","dueDate":"2026-11-28T00:00:00.000Z","activities":[{"id":"d6f695e2-378b-4f80-bcd6-31956fd756cf","ticketId":"SUP-1009","actorName":"Alex Morgan","type":"CREATED","content":"Created this ticket","metadata":{"status":"Open"},"createdAt":"2026-08-28T00:00:00.000Z"},{"id":"525e6af1-69a8-4bca-8b62-263ebba62601","ticketId":"SUP-1009","actorName":"Priya Sharma","type":"ASSIGNMENT_CHANGE","content":"Assigned ticket to a team member","metadata":{"next":"10000000-0000-4000-8000-000000000004","previous":null},"createdAt":"2026-08-28T00:01:00.000Z"},{"id":"49eaf793-a99b-4bfa-87fe-48c02a3f3cda","ticketId":"SUP-1009","actorName":"Sofia Chen","type":"COMMENT","content":"Verified the solution with the customer and confirmed recovery.","metadata":{},"createdAt":"2026-08-28T00:02:00.000Z"},{"id":"2e31c9fc-1bea-43d6-acee-b8834ca8cba0","ticketId":"SUP-1009","actorName":"Priya Sharma","type":"STATUS_CHANGE","content":"Changed status from In Progress to Resolved","metadata":{"next":"Resolved","previous":"In Progress"},"createdAt":"2026-09-01T00:00:00.000Z"}]},{"id":"SUP-1015","title":"Keyboard shortcuts for agent workspace","description":"Please add support for keyboard shortcuts to move between tickets and quickly change ticket status.","category":"Feature Request","priority":"Low","status":"Resolved","assignedUserId":null,"createdAt":"2026-08-28T00:00:00.000Z","updatedAt":"2026-09-01T00:00:00.000Z","dueDate":"2026-12-05T00:00:00.000Z","activities":[{"id":"ed8b84fa-a351-49d0-9e0c-993e502236fc","ticketId":"SUP-1015","actorName":"Alex Morgan","type":"CREATED","content":"Created this ticket","metadata":{"status":"Open"},"createdAt":"2026-08-28T00:00:00.000Z"},{"id":"05fd0da0-c9b0-4471-90f5-94228dcc45b2","ticketId":"SUP-1015","actorName":"Daniel Kim","type":"COMMENT","content":"Verified the solution with the customer and confirmed recovery.","metadata":{},"createdAt":"2026-08-28T00:02:00.000Z"},{"id":"f570d8bb-a403-44fd-be21-8186357bf388","ticketId":"SUP-1015","actorName":"Priya Sharma","type":"STATUS_CHANGE","content":"Changed status from In Progress to Resolved","metadata":{"next":"Resolved","previous":"In Progress"},"createdAt":"2026-09-01T00:00:00.000Z"}]},{"id":"SUP-1016","title":"Search index returning stale results","description":"Ticket search results show old titles after edits. The index takes more than an hour to refresh.","category":"Technical Issue","priority":"Medium","status":"Closed","assignedUserId":"10000000-0000-4000-8000-000000000001","createdAt":"2026-07-28T00:00:00.000Z","updatedAt":"2026-08-01T00:00:00.000Z","dueDate":"2026-12-01T00:00:00.000Z","activities":[{"id":"3ca0f0a5-df49-449d-a49e-86504803d011","ticketId":"SUP-1016","actorName":"Alex Morgan","type":"CREATED","content":"Created this ticket","metadata":{"status":"Open"},"createdAt":"2026-07-28T00:00:00.000Z"},{"id":"6a621759-ac8d-45ad-b9da-25144065f95b","ticketId":"SUP-1016","actorName":"Priya Sharma","type":"ASSIGNMENT_CHANGE","content":"Assigned ticket to a team member","metadata":{"next":"10000000-0000-4000-8000-000000000001","previous":null},"createdAt":"2026-07-28T00:01:00.000Z"},{"id":"bce7a99e-0591-4958-bb7a-49f884bf6184","ticketId":"SUP-1016","actorName":"Alex Morgan","type":"COMMENT","content":"Verified the solution with the customer and confirmed recovery.","metadata":{},"createdAt":"2026-07-28T00:02:00.000Z"},{"id":"df8bbfdc-a312-42a3-92c8-4032d9bbc9da","ticketId":"SUP-1016","actorName":"Priya Sharma","type":"STATUS_CHANGE","content":"Changed status from In Progress to Resolved","metadata":{"next":"Resolved","previous":"In Progress"},"createdAt":"2026-08-01T00:00:00.000Z"},{"id":"4a36413c-8345-4947-b050-064182986ae1","ticketId":"SUP-1016","actorName":"Alex Morgan","type":"STATUS_CHANGE","content":"Changed status from Resolved to Closed","metadata":{"next":"Closed","previous":"Resolved"},"createdAt":"2026-08-01T00:01:00.000Z"}]},{"id":"SUP-1017","title":"Getting started with ticket routing","description":"We need help setting up initial team routing rules and understanding the default assignment behavior.","category":"General Support","priority":"Low","status":"Resolved","assignedUserId":"10000000-0000-4000-8000-000000000002","createdAt":"2026-06-27T00:00:00.000Z","updatedAt":"2026-07-01T00:00:00.000Z","dueDate":"2026-11-28T00:00:00.000Z","activities":[{"id":"ed6739c7-8503-4fb1-8e74-0e93798effbb","ticketId":"SUP-1017","actorName":"Alex Morgan","type":"CREATED","content":"Created this ticket","metadata":{"status":"Open"},"createdAt":"2026-06-27T00:00:00.000Z"},{"id":"40026b7a-a89e-4730-a547-afc1d6046d8b","ticketId":"SUP-1017","actorName":"Priya Sharma","type":"ASSIGNMENT_CHANGE","content":"Assigned ticket to a team member","metadata":{"next":"10000000-0000-4000-8000-000000000002","previous":null},"createdAt":"2026-06-27T00:01:00.000Z"},{"id":"31e5bdab-71a0-471e-9632-3ecfb1604a7d","ticketId":"SUP-1017","actorName":"Priya Sharma","type":"COMMENT","content":"Verified the solution with the customer and confirmed recovery.","metadata":{},"createdAt":"2026-06-27T00:02:00.000Z"},{"id":"e2f5c832-9a6f-4d35-bbde-76149bf93da1","ticketId":"SUP-1017","actorName":"Priya Sharma","type":"STATUS_CHANGE","content":"Changed status from In Progress to Resolved","metadata":{"next":"Resolved","previous":"In Progress"},"createdAt":"2026-07-01T00:00:00.000Z"}]},{"id":"SUP-1011","title":"API rate limit documentation","description":"The integration team needs guidance about request quotas and the recommended retry policy for rate limiting.","category":"General Support","priority":"Low","status":"Closed","assignedUserId":"10000000-0000-4000-8000-000000000001","createdAt":"2026-06-27T00:00:00.000Z","updatedAt":"2026-07-01T00:00:00.000Z","dueDate":"2026-12-01T00:00:00.000Z","activities":[{"id":"8dfd99f8-f0f2-4b50-9718-3809d1ee90c3","ticketId":"SUP-1011","actorName":"Alex Morgan","type":"CREATED","content":"Created this ticket","metadata":{"status":"Open"},"createdAt":"2026-06-27T00:00:00.000Z"},{"id":"0f055cae-7618-4978-b055-f4bcb94da12e","ticketId":"SUP-1011","actorName":"Priya Sharma","type":"ASSIGNMENT_CHANGE","content":"Assigned ticket to a team member","metadata":{"next":"10000000-0000-4000-8000-000000000001","previous":null},"createdAt":"2026-06-27T00:01:00.000Z"},{"id":"5ecd57bc-340f-45cf-beac-f8fccb9c99e7","ticketId":"SUP-1011","actorName":"Alex Morgan","type":"COMMENT","content":"Verified the solution with the customer and confirmed recovery.","metadata":{},"createdAt":"2026-06-27T00:02:00.000Z"},{"id":"53f2aa27-85e2-4587-ba8c-38c4e68ef03b","ticketId":"SUP-1011","actorName":"Priya Sharma","type":"STATUS_CHANGE","content":"Changed status from In Progress to Resolved","metadata":{"next":"Resolved","previous":"In Progress"},"createdAt":"2026-07-01T00:00:00.000Z"},{"id":"06845666-1dcc-4928-a397-166a51ec0b25","ticketId":"SUP-1011","actorName":"Alex Morgan","type":"STATUS_CHANGE","content":"Changed status from Resolved to Closed","metadata":{"next":"Closed","previous":"Resolved"},"createdAt":"2026-07-01T00:01:00.000Z"}]},{"id":"SUP-1012","title":"Production database connection outage","description":"An outage interrupted database connections for all users. The connection pool has been restored and recovery verified.","category":"Technical Issue","priority":"Critical","status":"Resolved","assignedUserId":"10000000-0000-4000-8000-000000000002","createdAt":"2026-05-28T00:00:00.000Z","updatedAt":"2026-06-01T00:00:00.000Z","dueDate":"2026-12-02T00:00:00.000Z","activities":[{"id":"8e35569d-ae11-421d-9fd6-8d25a53cb9bb","ticketId":"SUP-1012","actorName":"Alex Morgan","type":"CREATED","content":"Created this ticket","metadata":{"status":"Open"},"createdAt":"2026-05-28T00:00:00.000Z"},{"id":"54179583-485f-4b73-8f66-c17aeb935817","ticketId":"SUP-1012","actorName":"Priya Sharma","type":"ASSIGNMENT_CHANGE","content":"Assigned ticket to a team member","metadata":{"next":"10000000-0000-4000-8000-000000000002","previous":null},"createdAt":"2026-05-28T00:01:00.000Z"},{"id":"92a38450-dcec-4dac-892a-cb725209b445","ticketId":"SUP-1012","actorName":"Priya Sharma","type":"COMMENT","content":"Verified the solution with the customer and confirmed recovery.","metadata":{},"createdAt":"2026-05-28T00:02:00.000Z"},{"id":"a93181c5-dd6b-42b1-a6f3-12ef0e983094","ticketId":"SUP-1012","actorName":"Priya Sharma","type":"STATUS_CHANGE","content":"Changed status from In Progress to Resolved","metadata":{"next":"Resolved","previous":"In Progress"},"createdAt":"2026-06-01T00:00:00.000Z"}]}],"h":{},"s":200,"st":"OK","u":"http:\u002F\u002Flocalhost:4200\u002Fapi\u002Ftickets","rt":"json"},"__nghData__":[{},{"t":{"54":"t0"},"c":{"54":[]}},{"t":{"0":"t1","1":"t2"},"c":{"0":[],"1":[]}},{"t":{"2":"t26"},"c":{"2":[{"i":"t26","r":1,"t":{"11":"t27"},"c":{"11":[]},"x":2}]}},{"t":{"14":"t30","15":"t31","16":"t32"},"c":{"14":[],"15":[],"16":[]}},{"t":{"4":"t22","5":"t34"},"c":{"4":[{"i":"t22","r":3,"t":{"20":"t23","41":"t24","42":"t25","73":"t28","81":"t29","112":"t33"},"c":{"20":[{"i":"t23","r":1}],"41":[{"i":"t24","r":1}],"42":[],"73":[{"i":"t28","r":1,"x":4}],"81":[{"i":"t29","r":1,"x":5}],"112":[]}}],"5":[]}},{"c":{"6":[{"i":"c3384712124","r":1}]}}]}</script></body></html>

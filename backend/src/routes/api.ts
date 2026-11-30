@@ -1,0 +1,16 @@
+import { Router } from 'express';
+import { controller as c } from '../controllers/ticket.controller.js';
+import { db } from '../config/db.js';
+export const api = Router();
+api.get('/health', async (_req, res) => { await db.$queryRaw`SELECT 1`; res.json({status: 'ok', database: 'connected', ai: 'deterministic-mock'}); });
+api.get('/users', c.users);
+api.get('/tickets', c.list);
+api.get('/tickets/:id', c.get);
+api.post('/tickets', c.create);
+api.put('/tickets/:id', c.update);
+api.delete('/tickets/:id', c.remove);
+api.patch('/tickets/:id/status', c.status);
+api.patch('/tickets/:id/assignment', c.assignment);
+api.post('/tickets/:id/comments', c.comment);
+api.get('/dashboard/summary', c.dashboard);
+api.post('/ai/analyze', c.ai);

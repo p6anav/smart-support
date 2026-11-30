@@ -1,0 +1,107 @@
+{
+  "request": {
+    "url": "http://localhost:3100/api/health",
+    "header": [
+      {
+        "key": "User-Agent",
+        "value": "PostmanRuntime/7.56.1",
+        "system": true
+      },
+      {
+        "key": "Accept",
+        "value": "*/*",
+        "system": true
+      },
+      {
+        "key": "Cache-Control",
+        "value": "no-cache",
+        "system": true
+      },
+      {
+        "key": "Postman-Token",
+        "value": "c0d78bcc-c420-43c8-a420-2331e9c4c0ea",
+        "system": true
+      },
+      {
+        "key": "Host",
+        "value": "localhost:3100",
+        "system": true
+      },
+      {
+        "key": "Accept-Encoding",
+        "value": "gzip, deflate, br",
+        "system": true
+      },
+      {
+        "key": "Connection",
+        "value": "keep-alive",
+        "system": true
+      }
+    ],
+    "method": "GET",
+    "body": ""
+  },
+  "response": {
+    "id": "249a79d9-5a3e-44ba-8a0c-b0d8a7c89a21",
+    "status": "OK",
+    "code": 200,
+    "header": [
+      {
+        "key": "Vary",
+        "value": "Origin"
+      },
+      {
+        "key": "X-Content-Type-Options",
+        "value": "nosniff"
+      },
+      {
+        "key": "Content-Type",
+        "value": "application/json; charset=utf-8"
+      },
+      {
+        "key": "Content-Length",
+        "value": "64"
+      },
+      {
+        "key": "ETag",
+        "value": "W/\"40-qxeuMwBRJ2ljDYHbjgtpIru33t0\""
+      },
+      {
+        "key": "Date",
+        "value": "Mon, 30 Nov 2026 09:38:45 GMT"
+      },
+      {
+        "key": "Connection",
+        "value": "keep-alive"
+      },
+      {
+        "key": "Keep-Alive",
+        "value": "timeout=5"
+      }
+    ],
+    "cookie": [],
+    "responseTime": 74,
+    "responseSize": 64,
+    "downloadedBytes": 64,
+    "body": "{\"status\":\"ok\",\"database\":\"connected\",\"ai\":\"deterministic-mock\"}"
+  },
+  "timestamp": "2026-11-30T09:38:45.694Z",
+  "tests": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "results": [
+      {
+        "name": "HTTP 200",
+        "passed": true,
+        "consoleLogs": []
+      },
+      {
+        "name": "PostgreSQL connected",
+        "passed": true,
+        "consoleLogs": []
+      }
+    ]
+  },
+  "scriptLogs": []
+}

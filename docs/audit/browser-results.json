@@ -1,0 +1,532 @@
+{
+  "environment": "Headless Microsoft Edge via Chrome DevTools Protocol; live Angular dev SSR server",
+  "at": "2026-11-30T09:43:35.794Z",
+  "results": [
+    {
+      "name": "Dashboard seven KPIs match independently computed live values",
+      "status": "PASS",
+      "detail": {
+        "expected": [
+          19,
+          7,
+          4,
+          5,
+          3,
+          7,
+          2
+        ],
+        "kpis": [
+          19,
+          7,
+          4,
+          5,
+          3,
+          7,
+          2
+        ]
+      }
+    },
+    {
+      "name": "Hydration: no duplicate initial browser GET tickets/users",
+      "status": "PASS",
+      "detail": {
+        "/api/tickets": 1,
+        "/api/users": 1
+      }
+    },
+    {
+      "name": "Keyboard Tab exposes working skip navigation",
+      "status": "PASS",
+      "detail": {
+        "tag": "A",
+        "text": "Skip to main content",
+        "outline": "solid"
+      }
+    },
+    {
+      "name": "Reactive create form rejects blank submission with inline errors",
+      "status": "PASS"
+    },
+    {
+      "name": "AI loading, injected error, retry, success and explicit apply",
+      "status": "PASS"
+    },
+    {
+      "name": "Create through UI adds live ticket and opens details",
+      "status": "PASS",
+      "detail": {
+        "id": "SUP-1027"
+      }
+    },
+    {
+      "name": "Dashboard increments without page reload or refetch",
+      "status": "PASS"
+    },
+    {
+      "name": "Search title and ID through ticket list",
+      "status": "PASS"
+    },
+    {
+      "name": "Combined filters and sorting operate on rendered rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Change status and assignment and post a comment from UI",
+      "status": "PASS"
+    },
+    {
+      "name": "Timeline contains creation/status/assignment/comment audit",
+      "status": "PASS"
+    },
+    {
+      "name": "Back navigation preserves all filters and reflects new state",
+      "status": "PASS"
+    },
+    {
+      "name": "Edit route reused form changes priority/title with audit history",
+      "status": "PASS"
+    },
+    {
+      "name": "Resolve via UI and verify dashboard resolution statistics",
+      "status": "PASS",
+      "detail": {
+        "chartRows": [
+          "2026-0621",
+          "2026-0712",
+          "2026-0821",
+          "2026-0912",
+          "2026-1011",
+          "2026-11122"
+        ]
+      }
+    },
+    {
+      "name": "No unnecessary tickets/users GETs after mutations and navigation",
+      "status": "PASS",
+      "detail": {
+        "getsBeforeReload": 2,
+        "requests": [
+          {
+            "method": "POST",
+            "url": "http://localhost:4200/api/ai/analyze"
+          },
+          {
+            "method": "POST",
+            "url": "http://localhost:4200/api/ai/analyze"
+          },
+          {
+            "method": "POST",
+            "url": "http://localhost:4200/api/tickets"
+          },
+          {
+            "method": "PATCH",
+            "url": "http://localhost:4200/api/tickets/SUP-1027/status"
+          },
+          {
+            "method": "PATCH",
+            "url": "http://localhost:4200/api/tickets/SUP-1027/assignment"
+          },
+          {
+            "method": "POST",
+            "url": "http://localhost:4200/api/tickets/SUP-1027/comments"
+          },
+          {
+            "method": "PUT",
+            "url": "http://localhost:4200/api/tickets/SUP-1027"
+          },
+          {
+            "method": "PATCH",
+            "url": "http://localhost:4200/api/tickets/SUP-1027/status"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Full browser reload preserves persisted ticket and filter state",
+      "status": "FAIL",
+      "error": "Expected values to be strictly equal:\n\n'' !== 'In Progress'\n"
+    },
+    {
+      "name": "Native delete confirmation, focus containment and cancel",
+      "status": "PASS"
+    },
+    {
+      "name": "Confirm delete removes temporary ticket and returns baseline",
+      "status": "PASS"
+    },
+    {
+      "name": "All five routes render on direct navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile: no horizontal page overflow on all five routes at 390px",
+      "status": "PASS",
+      "detail": [
+        {
+          "path": "/dashboard",
+          "viewport": 390,
+          "page": 390
+        },
+        {
+          "path": "/tickets",
+          "viewport": 390,
+          "page": 390
+        },
+        {
+          "path": "/tickets/new",
+          "viewport": 390,
+          "page": 390
+        },
+        {
+          "path": "/tickets/SUP-1001",
+          "viewport": 390,
+          "page": 390
+        },
+        {
+          "path": "/tickets/SUP-1001/edit",
+          "viewport": 390,
+          "page": 390
+        }
+      ]
+    },
+    {
+      "name": "Mobile menu navigation is keyboard-accessible and works",
+      "status": "PASS"
+    },
+    {
+      "name": "Exact computed CSS tokens and no gradients/shadows",
+      "status": "PASS",
+      "detail": {
+        "tokens": {
+          "--surface-canvas": "#F8FAFC",
+          "--surface-card": "#FFFFFF",
+          "--border": "#CBD5E1",
+          "--ink-primary": "#0F172A",
+          "--brand-cobalt": "#0369A1",
+          "--priority-critical": "#B91C1C",
+          "--priority-high": "#B45309",
+          "--status-resolved": "#15803D"
+        },
+        "shadows": 0,
+        "gradients": 0
+      }
+    },
+    {
+      "name": "No uncaught Angular/hydration/browser errors in workflow",
+      "status": "PASS",
+      "detail": {
+        "warnings": []
+      }
+    },
+    {
+      "name": "Browser temporary-ticket cleanup",
+      "status": "PASS",
+      "detail": {
+        "baseline": 19,
+        "final": 19
+      }
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/tickets"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/users"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:4200/api/ai/analyze"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:4200/api/ai/analyze"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:4200/api/tickets"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://localhost:4200/api/tickets/SUP-1027/status"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://localhost:4200/api/tickets/SUP-1027/assignment"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:4200/api/tickets/SUP-1027/comments"
+    },
+    {
+      "method": "PUT",
+      "url": "http://localhost:4200/api/tickets/SUP-1027"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://localhost:4200/api/tickets/SUP-1027/status"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/tickets"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/users"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/tickets"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/users"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://localhost:4200/api/tickets/SUP-1027"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/tickets"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/users"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/tickets"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/users"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/tickets"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/users"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/tickets"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/users"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/tickets"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/users"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/tickets"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/users"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/tickets"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/users"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/tickets"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/users"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/tickets"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/users"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/tickets"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/users"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/tickets"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:4200/api/users"
+    }
+  ],
+  "responses": [
+    {
+      "url": "http://localhost:4200/api/users",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/tickets",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/ai/analyze",
+      "status": 503
+    },
+    {
+      "url": "http://localhost:4200/api/ai/analyze",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/tickets",
+      "status": 201
+    },
+    {
+      "url": "http://localhost:4200/api/tickets/SUP-1027/status",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/tickets/SUP-1027/assignment",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/tickets/SUP-1027/comments",
+      "status": 201
+    },
+    {
+      "url": "http://localhost:4200/api/tickets/SUP-1027",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/tickets/SUP-1027/status",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/users",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/tickets",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/users",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/tickets",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/tickets/SUP-1027",
+      "status": 204
+    },
+    {
+      "url": "http://localhost:4200/api/users",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/tickets",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/users",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/tickets",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/users",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/tickets",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/users",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/tickets",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/users",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/tickets",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/users",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/tickets",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/users",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/tickets",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/users",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/tickets",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/tickets",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/users",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/users",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/tickets",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/users",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4200/api/tickets",
+      "status": 200
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

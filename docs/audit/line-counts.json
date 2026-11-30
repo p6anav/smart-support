@@ -1,0 +1,297 @@
+[
+  {
+    "file": "frontend\\src\\app\\app.config.server.ts",
+    "lines": 16,
+    "longestLine": 182
+  },
+  {
+    "file": "frontend\\src\\app\\app.config.ts",
+    "lines": 7,
+    "longestLine": 253
+  },
+  {
+    "file": "frontend\\src\\app\\app.routes.server.ts",
+    "lines": 3,
+    "longestLine": 89
+  },
+  {
+    "file": "frontend\\src\\app\\app.routes.ts",
+    "lines": 11,
+    "longestLine": 174
+  },
+  {
+    "file": "frontend\\src\\app\\core\\models\\ticket.ts",
+    "lines": 15,
+    "longestLine": 269
+  },
+  {
+    "file": "frontend\\src\\app\\core\\services\\ai-assistant.service.spec.ts",
+    "lines": 35,
+    "longestLine": 207
+  },
+  {
+    "file": "frontend\\src\\app\\core\\services\\ai-assistant.service.ts",
+    "lines": 33,
+    "longestLine": 141
+  },
+  {
+    "file": "frontend\\src\\app\\core\\services\\api.ts",
+    "lines": 24,
+    "longestLine": 141
+  },
+  {
+    "file": "frontend\\src\\app\\core\\state\\ticket.store.spec.ts",
+    "lines": 76,
+    "longestLine": 366
+  },
+  {
+    "file": "frontend\\src\\app\\core\\state\\ticket.store.ts",
+    "lines": 88,
+    "longestLine": 180
+  },
+  {
+    "file": "frontend\\src\\app\\core\\utils\\ticket.utils.ts",
+    "lines": 43,
+    "longestLine": 196
+  },
+  {
+    "file": "frontend\\src\\app\\features\\dashboard\\dashboard.page.css",
+    "lines": 2,
+    "longestLine": 4108
+  },
+  {
+    "file": "frontend\\src\\app\\features\\dashboard\\dashboard.page.html",
+    "lines": 11,
+    "longestLine": 1334
+  },
+  {
+    "file": "frontend\\src\\app\\features\\dashboard\\dashboard.page.ts",
+    "lines": 18,
+    "longestLine": 286
+  },
+  {
+    "file": "frontend\\src\\app\\features\\tickets\\ticket-detail.page.css",
+    "lines": 2,
+    "longestLine": 3061
+  },
+  {
+    "file": "frontend\\src\\app\\features\\tickets\\ticket-detail.page.html",
+    "lines": 9,
+    "longestLine": 1851
+  },
+  {
+    "file": "frontend\\src\\app\\features\\tickets\\ticket-detail.page.ts",
+    "lines": 33,
+    "longestLine": 387
+  },
+  {
+    "file": "frontend\\src\\app\\features\\tickets\\ticket-form.page.css",
+    "lines": 2,
+    "longestLine": 1898
+  },
+  {
+    "file": "frontend\\src\\app\\features\\tickets\\ticket-form.page.html",
+    "lines": 11,
+    "longestLine": 1611
+  },
+  {
+    "file": "frontend\\src\\app\\features\\tickets\\ticket-form.page.spec.ts",
+    "lines": 41,
+    "longestLine": 203
+  },
+  {
+    "file": "frontend\\src\\app\\features\\tickets\\ticket-form.page.ts",
+    "lines": 53,
+    "longestLine": 274
+  },
+  {
+    "file": "frontend\\src\\app\\features\\tickets\\ticket-form.validation.ts",
+    "lines": 21,
+    "longestLine": 136
+  },
+  {
+    "file": "frontend\\src\\app\\features\\tickets\\ticket-list.page.css",
+    "lines": 2,
+    "longestLine": 1700
+  },
+  {
+    "file": "frontend\\src\\app\\features\\tickets\\ticket-list.page.html",
+    "lines": 10,
+    "longestLine": 1209
+  },
+  {
+    "file": "frontend\\src\\app\\features\\tickets\\ticket-list.page.ts",
+    "lines": 17,
+    "longestLine": 272
+  },
+  {
+    "file": "frontend\\src\\app\\layout\\app-shell.component.ts",
+    "lines": 13,
+    "longestLine": 581
+  },
+  {
+    "file": "frontend\\src\\app\\layout\\header.component.ts",
+    "lines": 12,
+    "longestLine": 1360
+  },
+  {
+    "file": "frontend\\src\\app\\layout\\sidebar.component.css",
+    "lines": 2,
+    "longestLine": 2779
+  },
+  {
+    "file": "frontend\\src\\app\\layout\\sidebar.component.html",
+    "lines": 9,
+    "longestLine": 460
+  },
+  {
+    "file": "frontend\\src\\app\\layout\\sidebar.component.ts",
+    "lines": 7,
+    "longestLine": 220
+  },
+  {
+    "file": "frontend\\src\\app\\shared\\components\\activity-timeline.component.ts",
+    "lines": 8,
+    "longestLine": 805
+  },
+  {
+    "file": "frontend\\src\\app\\shared\\components\\ai-assistant-panel.component.ts",
+    "lines": 17,
+    "longestLine": 761
+  },
+  {
+    "file": "frontend\\src\\app\\shared\\components\\badges.component.ts",
+    "lines": 8,
+    "longestLine": 233
+  },
+  {
+    "file": "frontend\\src\\app\\shared\\components\\confirm-dialog.component.ts",
+    "lines": 10,
+    "longestLine": 601
+  },
+  {
+    "file": "frontend\\src\\app\\shared\\components\\icon.component.ts",
+    "lines": 26,
+    "longestLine": 216
+  },
+  {
+    "file": "frontend\\src\\app\\shared\\components\\kpi-card.component.ts",
+    "lines": 7,
+    "longestLine": 542
+  },
+  {
+    "file": "frontend\\src\\app\\shared\\components\\state-banner.component.ts",
+    "lines": 5,
+    "longestLine": 393
+  },
+  {
+    "file": "frontend\\src\\app\\shared\\components\\ticket-table.component.css",
+    "lines": 2,
+    "longestLine": 1207
+  },
+  {
+    "file": "frontend\\src\\app\\shared\\components\\ticket-table.component.html",
+    "lines": 6,
+    "longestLine": 941
+  },
+  {
+    "file": "frontend\\src\\app\\shared\\components\\ticket-table.component.ts",
+    "lines": 14,
+    "longestLine": 273
+  },
+  {
+    "file": "frontend\\src\\app\\shared\\components\\trend-chart.component.ts",
+    "lines": 9,
+    "longestLine": 1056
+  },
+  {
+    "file": "frontend\\src\\index.html",
+    "lines": 2,
+    "longestLine": 466
+  },
+  {
+    "file": "frontend\\src\\main.server.ts",
+    "lines": 6,
+    "longestLine": 106
+  },
+  {
+    "file": "frontend\\src\\main.ts",
+    "lines": 5,
+    "longestLine": 72
+  },
+  {
+    "file": "frontend\\src\\server.ts",
+    "lines": 27,
+    "longestLine": 150
+  },
+  {
+    "file": "frontend\\src\\styles.css",
+    "lines": 3,
+    "longestLine": 6749
+  },
+  {
+    "file": "backend\\src\\app.ts",
+    "lines": 14,
+    "longestLine": 94
+  },
+  {
+    "file": "backend\\src\\config\\db.ts",
+    "lines": 3,
+    "longestLine": 46
+  },
+  {
+    "file": "backend\\src\\config\\env.ts",
+    "lines": 9,
+    "longestLine": 81
+  },
+  {
+    "file": "backend\\src\\controllers\\ticket.controller.ts",
+    "lines": 21,
+    "longestLine": 151
+  },
+  {
+    "file": "backend\\src\\middleware\\error-handler.ts",
+    "lines": 18,
+    "longestLine": 167
+  },
+  {
+    "file": "backend\\src\\repositories\\ticket.repository.ts",
+    "lines": 11,
+    "longestLine": 92
+  },
+  {
+    "file": "backend\\src\\routes\\api.ts",
+    "lines": 17,
+    "longestLine": 150
+  },
+  {
+    "file": "backend\\src\\server.ts",
+    "lines": 9,
+    "longestLine": 116
+  },
+  {
+    "file": "backend\\src\\services\\ai.service.ts",
+    "lines": 21,
+    "longestLine": 238
+  },
+  {
+    "file": "backend\\src\\services\\dashboard.service.ts",
+    "lines": 17,
+    "longestLine": 175
+  },
+  {
+    "file": "backend\\src\\services\\ticket.service.ts",
+    "lines": 81,
+    "longestLine": 179
+  },
+  {
+    "file": "backend\\src\\utils\\errors.ts",
+    "lines": 4,
+    "longestLine": 73
+  },
+  {
+    "file": "backend\\src\\validators\\ticket.ts",
+    "lines": 31,
+    "longestLine": 137
+  }
+]

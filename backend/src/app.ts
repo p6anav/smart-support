@@ -1,0 +1,13 @@
+import express from 'express';
+import cors from 'cors';
+import { env } from './config/env.js';
+import { api } from './routes/api.js';
+import { errorHandler } from './middleware/error-handler.js';
+export const app = express();
+app.disable('x-powered-by');
+app.use(cors({origin: env.CORS_ORIGIN.split(',').map(v => v.trim())}));
+app.use(express.json({limit: '64kb'}));
+app.use((_req, res, next) => { res.setHeader('X-Content-Type-Options', 'nosniff'); next(); });
+app.use('/api', api);
+app.use((_req, res) => { res.status(404).json({message: 'Endpoint not found'}); });
+app.use(errorHandler);
