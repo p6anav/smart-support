@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-30T09:38:26.748Z",
+  "at": "2026-11-30T10:18:02.250Z",
   "base": "http://127.0.0.1:3100/api",
   "results": [
     {
@@ -109,14 +109,14 @@
       "name": "POST tickets: 201 and CREATED event",
       "status": "PASS",
       "detail": {
-        "id": "SUP-1024"
+        "id": "SUP-1033"
       }
     },
     {
       "name": "GET ticket and persisted PostgreSQL row",
       "status": "PASS",
       "detail": {
-        "id": "SUP-1024"
+        "id": "SUP-1033"
       }
     },
     {
@@ -236,8 +236,21 @@
     },
     {
       "name": "Concurrent POSTs: all succeed and IDs are unique",
-      "status": "FAIL",
-      "error": "[{\"status\":500,\"message\":\"Database operation failed\"},{\"status\":500,\"message\":\"Database operation failed\"},{\"status\":201,\"id\":\"SUP-1025\"}]"
+      "status": "PASS",
+      "detail": [
+        {
+          "status": 201,
+          "id": "SUP-1034"
+        },
+        {
+          "status": 201,
+          "id": "SUP-1035"
+        },
+        {
+          "status": 201,
+          "id": "SUP-1036"
+        }
+      ]
     },
     {
       "name": "DELETE ticket: 204 and PostgreSQL activity cascade",
@@ -285,7 +298,7 @@
     },
     {
       "method": "GET",
-      "path": "/tickets/SUP-1024",
+      "path": "/tickets/SUP-1033",
       "status": 200,
       "contentType": "application/json; charset=utf-8"
     },
@@ -297,13 +310,13 @@
     },
     {
       "method": "GET",
-      "path": "/tickets?search=AUDIT-1796031497282%20PAYMENT%20ISSUE",
+      "path": "/tickets?search=AUDIT-1796033873174%20PAYMENT%20ISSUE",
       "status": 200,
       "contentType": "application/json; charset=utf-8"
     },
     {
       "method": "GET",
-      "path": "/tickets?search=SUP-1024",
+      "path": "/tickets?search=SUP-1033",
       "status": 200,
       "contentType": "application/json; charset=utf-8"
     },
@@ -339,7 +352,7 @@
     },
     {
       "method": "GET",
-      "path": "/tickets?search=SUP-1024&category=Technical+Issue&status=Open&priority=Critical&assignedUserId=unassigned&dateFrom=2026-11-30&dateTo=2026-11-30",
+      "path": "/tickets?search=SUP-1033&category=Technical+Issue&status=Open&priority=Critical&assignedUserId=unassigned&dateFrom=2026-11-30&dateTo=2026-11-30",
       "status": 200,
       "contentType": "application/json; charset=utf-8"
     },
@@ -381,49 +394,49 @@
     },
     {
       "method": "PATCH",
-      "path": "/tickets/SUP-1024/status",
+      "path": "/tickets/SUP-1033/status",
       "status": 200,
       "contentType": "application/json; charset=utf-8"
     },
     {
       "method": "PATCH",
-      "path": "/tickets/SUP-1024/status",
+      "path": "/tickets/SUP-1033/status",
       "status": 200,
       "contentType": "application/json; charset=utf-8"
     },
     {
       "method": "PATCH",
-      "path": "/tickets/SUP-1024/assignment",
+      "path": "/tickets/SUP-1033/assignment",
       "status": 200,
       "contentType": "application/json; charset=utf-8"
     },
     {
       "method": "GET",
-      "path": "/tickets?search=SUP-1024&assignedUserId=10000000-0000-4000-8000-000000000001",
+      "path": "/tickets?search=SUP-1033&assignedUserId=10000000-0000-4000-8000-000000000001",
       "status": 200,
       "contentType": "application/json; charset=utf-8"
     },
     {
       "method": "PATCH",
-      "path": "/tickets/SUP-1024/assignment",
+      "path": "/tickets/SUP-1033/assignment",
       "status": 200,
       "contentType": "application/json; charset=utf-8"
     },
     {
       "method": "GET",
-      "path": "/tickets/SUP-1024",
+      "path": "/tickets/SUP-1033",
       "status": 200,
       "contentType": "application/json; charset=utf-8"
     },
     {
       "method": "POST",
-      "path": "/tickets/SUP-1024/comments",
+      "path": "/tickets/SUP-1033/comments",
       "status": 201,
       "contentType": "application/json; charset=utf-8"
     },
     {
       "method": "PUT",
-      "path": "/tickets/SUP-1024",
+      "path": "/tickets/SUP-1033",
       "status": 200,
       "contentType": "application/json; charset=utf-8"
     },
@@ -435,7 +448,7 @@
     },
     {
       "method": "PATCH",
-      "path": "/tickets/SUP-1024/status",
+      "path": "/tickets/SUP-1033/status",
       "status": 200,
       "contentType": "application/json; charset=utf-8"
     },
@@ -465,19 +478,19 @@
     },
     {
       "method": "PATCH",
-      "path": "/tickets/SUP-1024/status",
+      "path": "/tickets/SUP-1033/status",
       "status": 422,
       "contentType": "application/json; charset=utf-8"
     },
     {
       "method": "PATCH",
-      "path": "/tickets/SUP-1024/assignment",
+      "path": "/tickets/SUP-1033/assignment",
       "status": 422,
       "contentType": "application/json; charset=utf-8"
     },
     {
       "method": "POST",
-      "path": "/tickets/SUP-1024/comments",
+      "path": "/tickets/SUP-1033/comments",
       "status": 422,
       "contentType": "application/json; charset=utf-8"
     },
@@ -562,24 +575,24 @@
     {
       "method": "POST",
       "path": "/tickets",
-      "status": 500,
+      "status": 201,
       "contentType": "application/json; charset=utf-8"
     },
     {
       "method": "POST",
       "path": "/tickets",
-      "status": 500,
+      "status": 201,
       "contentType": "application/json; charset=utf-8"
     },
     {
       "method": "DELETE",
-      "path": "/tickets/SUP-1024",
+      "path": "/tickets/SUP-1033",
       "status": 204,
       "contentType": null
     },
     {
       "method": "GET",
-      "path": "/tickets/SUP-1024",
+      "path": "/tickets/SUP-1033",
       "status": 404,
       "contentType": "application/json; charset=utf-8"
     }

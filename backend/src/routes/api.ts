@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { controller as c } from '../controllers/ticket.controller.js';
 import { db } from '../config/db.js';
 export const api = Router();
-api.get('/health', async (_req, res) => { await db.$queryRaw`SELECT 1`; res.json({status: 'ok', database: 'connected', ai: 'deterministic-mock'}); });
+api.get('/health', async (_req, res) => { await db.$queryRaw `SELECT 1`; res.json({ status: 'ok', database: 'connected', ai: 'deterministic-mock' }); });
 api.get('/users', c.users);
 api.get('/tickets', c.list);
 api.get('/tickets/:id', c.get);

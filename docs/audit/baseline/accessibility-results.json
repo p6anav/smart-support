@@ -1,0 +1,91 @@
+{
+  "filterMismatch": {
+    "persisted": {
+      "search": "",
+      "category": "",
+      "status": "In Progress",
+      "priority": "High",
+      "assignedUserId": "",
+      "dateFrom": "",
+      "dateTo": "",
+      "sort": "priority",
+      "direction": "desc"
+    },
+    "displayedStatus": "",
+    "displayedPriority": "",
+    "store": {
+      "search": "",
+      "category": "",
+      "status": "In Progress",
+      "priority": "High",
+      "assignedUserId": "",
+      "dateFrom": "",
+      "dateTo": "",
+      "sort": "priority",
+      "direction": "desc"
+    }
+  },
+  "assignmentHistory": [
+    {
+      "text": "✓Priya Sharmaassignment changeAssigned ticket to a team memberView change details{\n  \"next\": \"10000000-0000-4000-8000-000000000002\",\n  \"previous\": null\n}Nov 28, 2026 · 09:23 UTC",
+      "metadata": "{\n  \"next\": \"10000000-0000-4000-8000-000000000002\",\n  \"previous\": null\n}"
+    }
+  ],
+  "detailSelectedValues": {
+    "displayedStatus": "In Progress",
+    "displayedAssignment": "10000000-0000-4000-8000-000000000002",
+    "store": {
+      "status": "In Progress",
+      "assignedUserId": "10000000-0000-4000-8000-000000000002"
+    }
+  },
+  "unlabelledFields": [],
+  "contrast": [
+    {
+      "text": "/",
+      "color": "rgb(148, 163, 184)",
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 2.56,
+      "fontSize": "11px"
+    },
+    {
+      "text": "/",
+      "color": "rgb(203, 213, 225)",
+      "background": [
+        248,
+        250,
+        252
+      ],
+      "ratio": 1.42,
+      "fontSize": "10px"
+    }
+  ],
+  "widths": [
+    {
+      "width": 320,
+      "scrollWidth": 320
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1425
+    }
+  ],
+  "mobileFocus": {
+    "text": "SupportDeskAI",
+    "tag": "A",
+    "rect": {
+      "left": -216,
+      "right": -17
+    },
+    "menuOpen": false,
+    "menuExpanded": null
+  }
+}

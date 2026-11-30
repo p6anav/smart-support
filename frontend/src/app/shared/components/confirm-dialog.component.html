@@ -1,0 +1,11 @@
+<dialog #dialog (cancel)="cancel.emit()" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
+  <div class="dialog-body">
+    <span class="eyebrow">PERMANENT ACTION</span>
+    <h2 id="confirm-title">Delete {{label()}}?</h2>
+    <p id="confirm-desc">This ticket and its entire activity history will be permanently deleted.</p>
+    <div class="form-actions">
+      <button class="btn" autofocus (click)="cancel.emit()" [disabled]="busy()">Keep ticket</button>
+      <button class="btn btn-danger" (click)="confirm.emit()" [disabled]="busy()">{{busy() ? 'Deleting…' : 'Delete ticket'}}</button>
+    </div>
+  </div>
+</dialog>

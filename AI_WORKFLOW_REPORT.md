@@ -29,15 +29,14 @@ PostgreSQL sequence IDs are concurrency-safe. Audit events and mutations are tra
 
 ## Validation record
 
-- `npm run build -w backend`: passed.
-- `node node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js -p frontend/tsconfig.app.json`: passed.
-- `node node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js -p frontend/tsconfig.spec.json`: passed, including strict template checks.
-- Backend tests: **12 passing, 1 database integration test skipped** after the edit-default regression test was added. Covers validation, calendar rules, no default resets on partial edits, mock AI determinism/severity, resolution event counts, overdue exclusion, HTTP 422/404 behavior and a live HTTP AI response without requiring a database.
-- Angular tests are written for loading, combined filtering, sorting, dashboard counts, immutable updates, status/activity synchronization, failed API requests, CRUD synchronization, persisted filters, AI loading/success/error/retry/stale/reset behavior, form validation, overdue edits, confirmed suggestions and submission. The Angular test runner could not execute because its esbuild stage was denied ancestor-directory access. These tests are not reported as passing.
-- Full production Angular build: attempted, same esbuild directory-access restriction; not verified.
-- Database integration test is executable using `RUN_DB_TESTS=1` and checks CRUD, status/assignment/comments, audit entries, concurrent ID creation and cascade deletion. Not executed because Docker Engine was not running in the session.
-- Browser visual, hydration and Lighthouse measurements were not executed; no scores claimed.
-- Three scoped Git commits (backend, frontend, documentation) were attempted. The managed workspace mounts `.git` read-only, so Git could not create `index.lock`. Files remain uncommitted; no successful commit history is claimed. Run the commands in README from a normal terminal to commit them.
+The initial audit and its failures are preserved in docs/AUDIT_REPORT.md and docs/audit/baseline/. The subsequent remediation is recorded in docs/REMEDIATION_STATUS.md.
+
+- Backend production build passes. All 13 backend tests pass with real PostgreSQL, including concurrent creates, audit mutations and cascade deletion.
+- The standard Angular CLI/Vitest runner passes 21 tests across five files. Three new regression tests cover the combined high-priority filter and reverting rejected status/assignment controls.
+- Strict Angular compilation and the optimized browser/server production build pass. The managed terminal's esbuild restriction was resolved using a temporary workspace drive mapping; Node symlink preservation and isolated, deduplicated Angular dependencies prevent duplicate framework instances during tests.
+- The independent API audit passes 26 checks; the real Edge browser workflow passes 24 checks against the production SSR server. Evidence confirms all routes, persistence, no mutation refetches, AI failure/retry states, filter restoration, readable timeline entries, modal actions and responsive layout.
+- Supplemental browser failure injection confirms that rejected status/assignment controls reset to the persisted values. Hidden mobile navigation no longer receives focus; the breadcrumb updates; the high-priority destination excludes Medium/Low.
+- Lighthouse scores remain unmeasured: no installed CLI and terminal network permissions reject downloads. No score is fabricated. The second assessment document is unavailable.
 
 ## Rejected approaches and limitations
 

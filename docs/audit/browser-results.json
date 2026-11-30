@@ -1,6 +1,6 @@
 {
-  "environment": "Headless Microsoft Edge via Chrome DevTools Protocol; live Angular dev SSR server",
-  "at": "2026-11-30T09:43:35.794Z",
+  "environment": "Headless Microsoft Edge via Chrome DevTools Protocol; http://localhost:4000",
+  "at": "2026-11-30T10:25:24.382Z",
   "results": [
     {
       "name": "Dashboard seven KPIs match independently computed live values",
@@ -30,8 +30,8 @@
       "name": "Hydration: no duplicate initial browser GET tickets/users",
       "status": "PASS",
       "detail": {
-        "/api/tickets": 1,
-        "/api/users": 1
+        "/api/tickets": 0,
+        "/api/users": 0
       }
     },
     {
@@ -55,7 +55,7 @@
       "name": "Create through UI adds live ticket and opens details",
       "status": "PASS",
       "detail": {
-        "id": "SUP-1027"
+        "id": "SUP-1041"
       }
     },
     {
@@ -104,47 +104,46 @@
       "name": "No unnecessary tickets/users GETs after mutations and navigation",
       "status": "PASS",
       "detail": {
-        "getsBeforeReload": 2,
+        "getsBeforeReload": 0,
         "requests": [
           {
             "method": "POST",
-            "url": "http://localhost:4200/api/ai/analyze"
+            "url": "http://localhost:4000/api/ai/analyze"
           },
           {
             "method": "POST",
-            "url": "http://localhost:4200/api/ai/analyze"
+            "url": "http://localhost:4000/api/ai/analyze"
           },
           {
             "method": "POST",
-            "url": "http://localhost:4200/api/tickets"
+            "url": "http://localhost:4000/api/tickets"
           },
           {
             "method": "PATCH",
-            "url": "http://localhost:4200/api/tickets/SUP-1027/status"
+            "url": "http://localhost:4000/api/tickets/SUP-1041/status"
           },
           {
             "method": "PATCH",
-            "url": "http://localhost:4200/api/tickets/SUP-1027/assignment"
+            "url": "http://localhost:4000/api/tickets/SUP-1041/assignment"
           },
           {
             "method": "POST",
-            "url": "http://localhost:4200/api/tickets/SUP-1027/comments"
+            "url": "http://localhost:4000/api/tickets/SUP-1041/comments"
           },
           {
             "method": "PUT",
-            "url": "http://localhost:4200/api/tickets/SUP-1027"
+            "url": "http://localhost:4000/api/tickets/SUP-1041"
           },
           {
             "method": "PATCH",
-            "url": "http://localhost:4200/api/tickets/SUP-1027/status"
+            "url": "http://localhost:4000/api/tickets/SUP-1041/status"
           }
         ]
       }
     },
     {
       "name": "Full browser reload preserves persisted ticket and filter state",
-      "status": "FAIL",
-      "error": "Expected values to be strictly equal:\n\n'' !== 'In Progress'\n"
+      "status": "PASS"
     },
     {
       "name": "Native delete confirmation, focus containment and cancel",
@@ -229,302 +228,78 @@
   ],
   "requests": [
     {
-      "method": "GET",
-      "url": "http://localhost:4200/api/tickets"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/users"
+      "method": "POST",
+      "url": "http://localhost:4000/api/ai/analyze"
     },
     {
       "method": "POST",
-      "url": "http://localhost:4200/api/ai/analyze"
+      "url": "http://localhost:4000/api/ai/analyze"
     },
     {
       "method": "POST",
-      "url": "http://localhost:4200/api/ai/analyze"
-    },
-    {
-      "method": "POST",
-      "url": "http://localhost:4200/api/tickets"
+      "url": "http://localhost:4000/api/tickets"
     },
     {
       "method": "PATCH",
-      "url": "http://localhost:4200/api/tickets/SUP-1027/status"
+      "url": "http://localhost:4000/api/tickets/SUP-1041/status"
     },
     {
       "method": "PATCH",
-      "url": "http://localhost:4200/api/tickets/SUP-1027/assignment"
+      "url": "http://localhost:4000/api/tickets/SUP-1041/assignment"
     },
     {
       "method": "POST",
-      "url": "http://localhost:4200/api/tickets/SUP-1027/comments"
+      "url": "http://localhost:4000/api/tickets/SUP-1041/comments"
     },
     {
       "method": "PUT",
-      "url": "http://localhost:4200/api/tickets/SUP-1027"
+      "url": "http://localhost:4000/api/tickets/SUP-1041"
     },
     {
       "method": "PATCH",
-      "url": "http://localhost:4200/api/tickets/SUP-1027/status"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/tickets"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/users"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/tickets"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/users"
+      "url": "http://localhost:4000/api/tickets/SUP-1041/status"
     },
     {
       "method": "DELETE",
-      "url": "http://localhost:4200/api/tickets/SUP-1027"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/tickets"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/users"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/tickets"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/users"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/tickets"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/users"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/tickets"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/users"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/tickets"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/users"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/tickets"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/users"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/tickets"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/users"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/tickets"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/users"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/tickets"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/users"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/tickets"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/users"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/tickets"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:4200/api/users"
+      "url": "http://localhost:4000/api/tickets/SUP-1041"
     }
   ],
   "responses": [
     {
-      "url": "http://localhost:4200/api/users",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/tickets",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/ai/analyze",
+      "url": "http://localhost:4000/api/ai/analyze",
       "status": 503
     },
     {
-      "url": "http://localhost:4200/api/ai/analyze",
+      "url": "http://localhost:4000/api/ai/analyze",
       "status": 200
     },
     {
-      "url": "http://localhost:4200/api/tickets",
+      "url": "http://localhost:4000/api/tickets",
       "status": 201
     },
     {
-      "url": "http://localhost:4200/api/tickets/SUP-1027/status",
+      "url": "http://localhost:4000/api/tickets/SUP-1041/status",
       "status": 200
     },
     {
-      "url": "http://localhost:4200/api/tickets/SUP-1027/assignment",
+      "url": "http://localhost:4000/api/tickets/SUP-1041/assignment",
       "status": 200
     },
     {
-      "url": "http://localhost:4200/api/tickets/SUP-1027/comments",
+      "url": "http://localhost:4000/api/tickets/SUP-1041/comments",
       "status": 201
     },
     {
-      "url": "http://localhost:4200/api/tickets/SUP-1027",
+      "url": "http://localhost:4000/api/tickets/SUP-1041",
       "status": 200
     },
     {
-      "url": "http://localhost:4200/api/tickets/SUP-1027/status",
+      "url": "http://localhost:4000/api/tickets/SUP-1041/status",
       "status": 200
     },
     {
-      "url": "http://localhost:4200/api/users",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/tickets",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/users",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/tickets",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/tickets/SUP-1027",
+      "url": "http://localhost:4000/api/tickets/SUP-1041",
       "status": 204
-    },
-    {
-      "url": "http://localhost:4200/api/users",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/tickets",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/users",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/tickets",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/users",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/tickets",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/users",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/tickets",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/users",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/tickets",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/users",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/tickets",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/users",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/tickets",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/users",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/tickets",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/tickets",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/users",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/users",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/tickets",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/users",
-      "status": 200
-    },
-    {
-      "url": "http://localhost:4200/api/tickets",
-      "status": 200
     }
   ],
   "errors": [],

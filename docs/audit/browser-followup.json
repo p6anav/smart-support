@@ -1,20 +1,20 @@
 {
   "before": {
-    "stored": "{\"search\":\"dashboard\",\"category\":\"Technical Issue\",\"status\":\"In Progress\",\"priority\":\"Critical\",\"assignedUserId\":\"10000000-0000-4000-8000-000000000001\",\"dateFrom\":\"\",\"dateTo\":\"\",\"sort\":\"priority\",\"direction\":\"asc\"}",
+    "stored": "{\"search\":\"dashboard\",\"category\":\"Technical Issue\",\"status\":\"In Progress\",\"priority\":\"High\",\"assignedUserId\":\"10000000-0000-4000-8000-000000000001\",\"dateFrom\":\"\",\"dateTo\":\"\",\"sort\":\"priority\",\"direction\":\"asc\"}",
     "status": "In Progress"
   },
   "afterReload": {
-    "stored": "{\"search\":\"dashboard\",\"category\":\"Technical Issue\",\"status\":\"In Progress\",\"priority\":\"Critical\",\"assignedUserId\":\"10000000-0000-4000-8000-000000000001\",\"dateFrom\":\"\",\"dateTo\":\"\",\"sort\":\"priority\",\"direction\":\"asc\"}",
+    "stored": "{\"search\":\"dashboard\",\"category\":\"Technical Issue\",\"status\":\"In Progress\",\"priority\":\"High\",\"assignedUserId\":\"10000000-0000-4000-8000-000000000001\",\"dateFrom\":\"\",\"dateTo\":\"\",\"sort\":\"priority\",\"direction\":\"asc\"}",
     "path": "/tickets/SUP-1001"
   },
   "afterBack": {
-    "stored": "{\"search\":\"dashboard\",\"category\":\"Technical Issue\",\"status\":\"In Progress\",\"priority\":\"Critical\",\"assignedUserId\":\"10000000-0000-4000-8000-000000000001\",\"dateFrom\":\"\",\"dateTo\":\"\",\"sort\":\"priority\",\"direction\":\"asc\"}",
-    "status": "",
+    "stored": "{\"search\":\"dashboard\",\"category\":\"Technical Issue\",\"status\":\"In Progress\",\"priority\":\"High\",\"assignedUserId\":\"10000000-0000-4000-8000-000000000001\",\"dateFrom\":\"\",\"dateTo\":\"\",\"sort\":\"priority\",\"direction\":\"asc\"}",
+    "status": "In Progress",
     "search": "dashboard"
   },
   "breadcrumb": {
     "path": "/dashboard",
-    "label": "Tickets"
+    "label": "Overview"
   },
   "dashboardHeader": {
     "h1": "Every issue. A clear next step.",
@@ -28,21 +28,9 @@
       "↑ High",
       "↑ High",
       "↑ High",
-      "↑ High",
-      "− Medium",
-      "− Medium",
-      "− Medium",
-      "− Medium",
-      "− Medium",
-      "− Medium",
-      "− Medium",
-      "↓ Low",
-      "↓ Low",
-      "↓ Low",
-      "↓ Low",
-      "↓ Low"
+      "↑ High"
     ],
-    "filters": "{\"search\":\"\",\"category\":\"\",\"status\":\"\",\"priority\":\"\",\"assignedUserId\":\"\",\"dateFrom\":\"\",\"dateTo\":\"\",\"sort\":\"priority\",\"direction\":\"desc\"}"
+    "filters": "{\"search\":\"\",\"category\":\"\",\"status\":\"\",\"priority\":\"high-priority\",\"assignedUserId\":\"\",\"dateFrom\":\"\",\"dateTo\":\"\",\"sort\":\"priority\",\"direction\":\"desc\"}"
   },
   "assignmentTimeline": []
 }

@@ -72,7 +72,7 @@ Title: trimmed, 3–160 characters. Description: trimmed, 10–20,000 characters
 
 `GET /tickets?search=payment&category=Technical%20Issue&status=Open&priority=Critical&assignedUserId=unassigned&dateFrom=2026-11-01&dateTo=2026-11-30&sort=priority&direction=desc`
 
-All filters combine using AND. Search matches title or ID, case-insensitively. Assignment accepts a UUID or `unassigned`. Dates inclusively filter **creation date**, in UTC. A reversed range is invalid. `sort`: `createdAt` (default), `updatedAt`, `priority`, `status`; `direction`: `desc` (default) or `asc`. Priority order Low → Medium → High → Critical; status order Open → In Progress → Resolved → Closed. No pagination in this assessment version.
+All filters combine using AND. Search matches title or ID, case-insensitively. Assignment accepts a UUID or `unassigned`. Dates inclusively filter **creation date**, in UTC. A reversed range is invalid. `sort`: `createdAt` (default), `updatedAt`, `priority`, `status`; `direction`: `desc` (default) or `asc`. Priority order Low → Medium → High → Critical; status order Open → In Progress → Resolved → Closed. The additional query value `priority=high-priority` selects both High and Critical, matching the dashboard queue link. Create/edit payloads still accept only individual priorities. No pagination in this assessment version.
 
 ### Dashboard
 

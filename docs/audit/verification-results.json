@@ -1,0 +1,31 @@
+{
+  "at": "2026-11-30T10:29:01.895Z",
+  "backendTests": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "database": true
+  },
+  "angularTests": {
+    "passed": 21,
+    "failed": 0,
+    "runner": "Angular CLI / Vitest"
+  },
+  "productionBuild": {
+    "passed": true,
+    "initialBytes": 338710,
+    "estimatedTransferBytes": 94210
+  },
+  "apiChecks": {
+    "passed": 26,
+    "failed": 0
+  },
+  "browserChecks": {
+    "passed": 24,
+    "failed": 0,
+    "origin": "http://localhost:4000"
+  },
+  "lighthouse": "not measured: CLI unavailable; download denied",
+  "git": "commit blocked by .git/index.lock permission",
+  "finalTicketCount": 19
+}

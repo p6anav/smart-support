@@ -1,0 +1,20 @@
+<header class="topbar">
+  <button class="icon-btn mobile-menu" #menuButton [attr.aria-expanded]="menuExpanded()" aria-controls="workspace-navigation" aria-label="Open navigation" (click)="menu.emit()">
+    <app-icon name="menu"/>
+  </button>
+  <div class="breadcrumb">
+    <a routerLink="/dashboard">Workspace</a>
+    <span aria-hidden="true">/</span>
+    <strong>{{pageLabel()}}</strong>
+  </div>
+  <form class="global-search" (submit)="search($event)">
+    <app-icon name="search"/>
+    <input aria-label="Search all tickets by title or ID" placeholder="Search tickets…" [value]="query()" (input)="setQuery($any($event.target).value)">
+    <kbd>↵</kbd>
+  </form>
+  <span class="environment">
+    <i></i>
+    Team workspace
+  </span>
+  <span class="avatar header-avatar" aria-label="Alex Morgan">AM</span>
+</header>

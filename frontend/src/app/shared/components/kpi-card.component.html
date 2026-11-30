@@ -1,0 +1,8 @@
+<article class="card kpi" [class.warning]="tone() === 'warning'">
+  <div class="kpi-top">
+    <span>{{label()}}</span>
+    <app-icon [name]="icon()"/>
+  </div>
+  <strong>{{value()}}</strong>
+  <span class="kpi-note">{{note()}}</span>
+</article>

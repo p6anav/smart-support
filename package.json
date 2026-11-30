@@ -2,18 +2,24 @@
   "name": "supportdesk-ai",
   "version": "1.0.0",
   "private": true,
-  "workspaces": ["frontend", "backend"],
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
   "scripts": {
     "dev": "concurrently -k -n API,WEB \"npm run dev -w backend\" \"npm start -w frontend\"",
     "build": "npm run build -w backend && npm run build -w frontend",
     "test": "npm test -w backend && npm test -w frontend",
     "db:generate": "npm run db:generate -w backend",
     "db:migrate": "npm run db:migrate -w backend",
-    "db:seed": "npm run db:seed -w backend"
+    "db:seed": "npm run db:seed -w backend",
+    "format": "node tools/format-source.cjs && node tools/format-templates.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
-  "devDependencies": {"concurrently": "^9.2.1"}
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
 }

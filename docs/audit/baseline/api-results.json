@@ -1,0 +1,587 @@
+{
+  "at": "2026-11-30T09:38:26.748Z",
+  "base": "http://127.0.0.1:3100/api",
+  "results": [
+    {
+      "name": "GET health: real PostgreSQL connected",
+      "status": "PASS",
+      "detail": [
+        {
+          "version": "PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit"
+        }
+      ]
+    },
+    {
+      "name": "GET users: five seeded users",
+      "status": "PASS",
+      "detail": [
+        {
+          "name": "Alex Morgan",
+          "role": "ADMIN"
+        },
+        {
+          "name": "Daniel Kim",
+          "role": "AGENT"
+        },
+        {
+          "name": "James Wilson",
+          "role": "AGENT"
+        },
+        {
+          "name": "Priya Sharma",
+          "role": "LEAD"
+        },
+        {
+          "name": "Sofia Chen",
+          "role": "AGENT"
+        }
+      ]
+    },
+    {
+      "name": "GET tickets: seeded coverage, activities and count",
+      "status": "PASS",
+      "detail": {
+        "total": 19,
+        "seeded": 18,
+        "extra": [
+          {
+            "id": "SUP-1023",
+            "title": "Payment gateway fails during checkout"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET dashboard independently recalculated from records",
+      "status": "PASS",
+      "detail": {
+        "total": 19,
+        "statusCounts": {
+          "Open": 7,
+          "In Progress": 4,
+          "Resolved": 5,
+          "Closed": 3
+        },
+        "priorityCounts": {
+          "Low": 5,
+          "Medium": 7,
+          "High": 5,
+          "Critical": 2
+        },
+        "highPriorityCount": 7,
+        "overdueCount": 2,
+        "recentTickets": [
+          "SUP-1023",
+          "SUP-1001",
+          "SUP-1002",
+          "SUP-1003",
+          "SUP-1004"
+        ],
+        "monthlyResolutions": [
+          {
+            "month": "2026-06",
+            "count": 1
+          },
+          {
+            "month": "2026-07",
+            "count": 2
+          },
+          {
+            "month": "2026-08",
+            "count": 1
+          },
+          {
+            "month": "2026-09",
+            "count": 2
+          },
+          {
+            "month": "2026-10",
+            "count": 1
+          },
+          {
+            "month": "2026-11",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST tickets: 201 and CREATED event",
+      "status": "PASS",
+      "detail": {
+        "id": "SUP-1024"
+      }
+    },
+    {
+      "name": "GET ticket and persisted PostgreSQL row",
+      "status": "PASS",
+      "detail": {
+        "id": "SUP-1024"
+      }
+    },
+    {
+      "name": "GET dashboard count increases after create",
+      "status": "PASS"
+    },
+    {
+      "name": "Search by case-insensitive title and ticket ID",
+      "status": "PASS"
+    },
+    {
+      "name": "All five categories and filters independently match",
+      "status": "PASS"
+    },
+    {
+      "name": "Combined category/status/priority/assignee/date filters",
+      "status": "PASS"
+    },
+    {
+      "name": "Sorting creation/priority/status ascending and descending",
+      "status": "PASS"
+    },
+    {
+      "name": "PATCH status with previous/next audit and same-status no-op",
+      "status": "PASS"
+    },
+    {
+      "name": "PATCH assignment, assignee filter and null unassign",
+      "status": "PASS"
+    },
+    {
+      "name": "POST comments with synchronized activity and updatedAt",
+      "status": "PASS"
+    },
+    {
+      "name": "PUT editable fields, priority, status and assignment audit",
+      "status": "PASS"
+    },
+    {
+      "name": "Resolve ticket adds actual current-month resolution event",
+      "status": "PASS"
+    },
+    {
+      "name": "Persistence through a fresh database client",
+      "status": "PASS"
+    },
+    {
+      "name": "Validation: malformed input/enums/calendar/range/comments/unknown assignment",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing resources return 404",
+      "status": "PASS"
+    },
+    {
+      "name": "SQL injection text treated as data",
+      "status": "PASS"
+    },
+    {
+      "name": "POST AI classification, severity, three recommendations, determinism",
+      "status": "PASS"
+    },
+    {
+      "name": "PostgreSQL schema: FKs, cascade, enum checks and indexes",
+      "status": "PASS",
+      "detail": [
+        {
+          "table_name": "users",
+          "conname": "users_pkey",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "table_name": "users",
+          "conname": "users_email_key",
+          "definition": "UNIQUE (email)"
+        },
+        {
+          "table_name": "tickets",
+          "conname": "tickets_category_check",
+          "definition": "CHECK ((category = ANY (ARRAY['Technical Issue'::text, 'Bug Report'::text, 'Feature Request'::text, 'Account Issue'::text, 'General Support'::text])))"
+        },
+        {
+          "table_name": "tickets",
+          "conname": "tickets_priority_check",
+          "definition": "CHECK ((priority = ANY (ARRAY['Low'::text, 'Medium'::text, 'High'::text, 'Critical'::text])))"
+        },
+        {
+          "table_name": "tickets",
+          "conname": "tickets_status_check",
+          "definition": "CHECK ((status = ANY (ARRAY['Open'::text, 'In Progress'::text, 'Resolved'::text, 'Closed'::text])))"
+        },
+        {
+          "table_name": "tickets",
+          "conname": "tickets_pkey",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "table_name": "tickets",
+          "conname": "tickets_assigned_user_id_fkey",
+          "definition": "FOREIGN KEY (assigned_user_id) REFERENCES users(id) ON DELETE SET NULL"
+        },
+        {
+          "table_name": "ticket_activities",
+          "conname": "ticket_activities_pkey",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "table_name": "ticket_activities",
+          "conname": "ticket_activities_ticket_id_fkey",
+          "definition": "FOREIGN KEY (ticket_id) REFERENCES tickets(id) ON DELETE CASCADE"
+        }
+      ]
+    },
+    {
+      "name": "Atomic rollback when activity creation fails",
+      "status": "PASS"
+    },
+    {
+      "name": "Concurrent POSTs: all succeed and IDs are unique",
+      "status": "FAIL",
+      "error": "[{\"status\":500,\"message\":\"Database operation failed\"},{\"status\":500,\"message\":\"Database operation failed\"},{\"status\":201,\"id\":\"SUP-1025\"}]"
+    },
+    {
+      "name": "DELETE ticket: 204 and PostgreSQL activity cascade",
+      "status": "PASS"
+    },
+    {
+      "name": "Temporary data removed; count restored to audit baseline",
+      "status": "PASS",
+      "detail": {
+        "baseline": 19,
+        "finalCount": 19
+      }
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/users",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/summary",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "POST",
+      "path": "/tickets",
+      "status": 201,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/SUP-1024",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/summary",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets?search=AUDIT-1796031497282%20PAYMENT%20ISSUE",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets?search=SUP-1024",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets?category=Technical%20Issue",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets?category=Bug%20Report",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets?category=Feature%20Request",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets?category=Account%20Issue",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets?category=General%20Support",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets?search=SUP-1024&category=Technical+Issue&status=Open&priority=Critical&assignedUserId=unassigned&dateFrom=2026-11-30&dateTo=2026-11-30",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets?sort=createdAt&direction=asc",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets?sort=createdAt&direction=desc",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets?sort=priority&direction=asc",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets?sort=priority&direction=desc",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets?sort=status&direction=asc",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets?sort=status&direction=desc",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "PATCH",
+      "path": "/tickets/SUP-1024/status",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "PATCH",
+      "path": "/tickets/SUP-1024/status",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "PATCH",
+      "path": "/tickets/SUP-1024/assignment",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets?search=SUP-1024&assignedUserId=10000000-0000-4000-8000-000000000001",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "PATCH",
+      "path": "/tickets/SUP-1024/assignment",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/SUP-1024",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "POST",
+      "path": "/tickets/SUP-1024/comments",
+      "status": 201,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "PUT",
+      "path": "/tickets/SUP-1024",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/summary",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "PATCH",
+      "path": "/tickets/SUP-1024/status",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/summary",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "POST",
+      "path": "/tickets",
+      "status": 422,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "POST",
+      "path": "/tickets",
+      "status": 422,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "POST",
+      "path": "/tickets",
+      "status": 422,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "PATCH",
+      "path": "/tickets/SUP-1024/status",
+      "status": 422,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "PATCH",
+      "path": "/tickets/SUP-1024/assignment",
+      "status": 422,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "POST",
+      "path": "/tickets/SUP-1024/comments",
+      "status": 422,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets?dateFrom=2026-11-30&dateTo=2026-01-01",
+      "status": 422,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets?priority=Urgent",
+      "status": 422,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/SUP-999999999",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "PUT",
+      "path": "/tickets/SUP-999999999",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "DELETE",
+      "path": "/tickets/SUP-999999999",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets?search='%20OR%201%3D1%3B%20DROP%20TABLE%20tickets%3B%20--",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "POST",
+      "path": "/ai/analyze",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "POST",
+      "path": "/ai/analyze",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "POST",
+      "path": "/ai/analyze",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "POST",
+      "path": "/ai/analyze",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "POST",
+      "path": "/ai/analyze",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "POST",
+      "path": "/ai/analyze",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "POST",
+      "path": "/tickets",
+      "status": 201,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "POST",
+      "path": "/tickets",
+      "status": 500,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "POST",
+      "path": "/tickets",
+      "status": 500,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "method": "DELETE",
+      "path": "/tickets/SUP-1024",
+      "status": 204,
+      "contentType": null
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/SUP-1024",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8"
+    }
+  ]
+}

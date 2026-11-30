@@ -1,0 +1,25 @@
+<ol class="timeline">
+  @for (activity of activities(); track activity.id) {
+    <li>
+      <span class="timeline-dot" aria-hidden="true">{{activity.type === 'COMMENT' ? '↗' : activity.type === 'CREATED' ? '+' : '✓'}}</span>
+      <div>
+        <p>
+          <strong>{{activity.actorName}}</strong>
+          <span class="activity-label">{{activity.type.replaceAll('_', ' ').toLowerCase()}}</span>
+        </p>
+        <p class="activity-content">{{describe(activity)}}</p>
+        @if (activity.type !== 'COMMENT' && activity.type !== 'CREATED') {
+          <details>
+            <summary>View change details</summary>
+            <ul>
+              @for (change of changes(activity); track $index) {
+                <li>{{change}}</li>
+              }
+            </ul>
+          </details>
+        }
+        <time [attr.datetime]="activity.createdAt">{{activity.createdAt | date:'MMM d, y · HH:mm':'UTC'}} UTC</time>
+      </div>
+    </li>
+  }
+</ol>

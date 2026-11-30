@@ -1,8 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-@Component({selector: 'app-trend-chart', changeDetection: ChangeDetectionStrategy.OnPush,
- template: `<div class="chart-legend"><span><i class="created-key"></i>Created</span><span><i class="resolved-key"></i>Resolved</span></div><div class="bar-chart" role="img" aria-label="Ticket creation and resolution counts over the last six months. Exact values in the table below.">@for (month of months(); track month.key) {<div class="bar-group"><div class="bars"><div class="bar created" [style.height.%]="month.created / maximum() * 100" [attr.title]="month.created + ' created'"></div><div class="bar resolved" [style.height.%]="month.resolved / maximum() * 100" [attr.title]="month.resolved + ' resolved'"></div></div><span>{{month.month}}</span></div>}</div><details class="chart-data"><summary>View chart data</summary><table><caption class="sr-only">Six-month ticket trends</caption><thead><tr><th scope="col">Month</th><th scope="col">Created</th><th scope="col">Resolved</th></tr></thead><tbody>@for (m of months(); track m.key) {<tr><th scope="row">{{m.key}}</th><td>{{m.created}}</td><td>{{m.resolved}}</td></tr>}</tbody></table></details>`,
- styles: ['.chart-legend{display:flex;justify-content:flex-end;gap:18px;font-size:11px;color:var(--ink-secondary);margin-bottom:24px}.chart-legend span{display:flex;align-items:center;gap:6px}.chart-legend i{width:8px;height:8px;border-radius:2px;display:block}.created-key,.created{background:var(--brand-cobalt)}.resolved-key,.resolved{background:#a7c7d9}.bar-chart{display:flex;height:174px;gap:22px;padding:0 12px;border-bottom:1px solid var(--border-soft);}.bar-group{flex:1;position:relative;height:100%}.bars{height:100%;display:flex;align-items:flex-end;justify-content:center;gap:6px}.bar{width:24px;max-width:40%;min-height:2px;border-radius:3px 3px 0 0}.bar-group>span{position:absolute;top:calc(100% + 10px);width:100%;text-align:center;font-size:10px;color:var(--ink-secondary)}.chart-data{margin-top:38px;font-size:11px;color:var(--ink-secondary)}summary{cursor:pointer}table{width:100%;text-align:left;margin-top:10px}td,th{padding:5px}']})
+@Component({ selector: 'app-trend-chart', changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './trend-chart.component.html',
+    styleUrl: './trend-chart.component.css' })
 export class TrendChartComponent {
-  readonly months = input.required<{month: string; key: string; created: number; resolved: number}[]>();
-  readonly maximum = computed(() => Math.max(1, ...this.months().flatMap(m => [m.created, m.resolved])) * 1.15);
+    readonly months = input.required<{
+        month: string;
+        key: string;
+        created: number;
+        resolved: number;
+    }[]>();
+    readonly maximum = computed(() => Math.max(1, ...this.months().flatMap(m => [m.created, m.resolved])) * 1.15);
 }

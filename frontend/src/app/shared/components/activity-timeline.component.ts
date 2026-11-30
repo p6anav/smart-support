@@ -1,7 +1,34 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { DatePipe, JsonPipe } from '@angular/common';
-import { TicketActivity } from '../../core/models/ticket';
-@Component({selector: 'app-activity-timeline', imports: [DatePipe, JsonPipe], changeDetection: ChangeDetectionStrategy.OnPush,
- template: `<ol class="timeline">@for (activity of activities(); track activity.id) {<li><span class="timeline-dot" aria-hidden="true">{{activity.type === 'COMMENT' ? '↗' : activity.type === 'CREATED' ? '+' : '✓'}}</span><div><p><strong>{{activity.actorName}}</strong> <span class="activity-label">{{activity.type.replaceAll('_', ' ').toLowerCase()}}</span></p><p class="activity-content">{{activity.content}}</p>@if (activity.type !== 'COMMENT' && activity.type !== 'CREATED') {<details><summary>View change details</summary><pre>{{activity.metadata | json}}</pre></details>}<time [attr.datetime]="activity.createdAt">{{activity.createdAt | date:'MMM d, y · HH:mm':'UTC'}} UTC</time></div></li>}</ol>`,
- styles: ['.timeline{list-style:none;padding:0;margin:0}.timeline li{display:flex;gap:12px;padding:0 0 24px;position:relative}.timeline li:not(:last-child):before{content:"";position:absolute;left:13px;top:28px;bottom:0;border-left:1px solid var(--border)}.timeline-dot{display:grid;place-items:center;flex-shrink:0;width:28px;height:28px;background:var(--surface-canvas);border:1px solid var(--border);border-radius:50%;color:var(--ink-secondary);font-size:13px}.timeline p{margin:2px 0 6px;font-size:12px;line-height:1.6}.activity-label,time{color:var(--ink-secondary);font-size:11px}.activity-content{white-space:pre-wrap;overflow-wrap:anywhere}details{font-size:11px;margin:8px 0}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface-canvas);padding:10px}']})
-export class ActivityTimelineComponent { readonly activities = input.required<TicketActivity[]>(); }
+import { DatePipe } from '@angular/common';
+import { TeamMember, TicketActivity } from '../../core/models/ticket';
+@Component({ selector: 'app-activity-timeline', imports: [DatePipe], changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './activity-timeline.component.html',
+    styleUrl: './activity-timeline.component.css' })
+export class ActivityTimelineComponent {
+    readonly activities = input.required<TicketActivity[]>();
+    readonly members = input<TeamMember[]>([]);
+    private value(key: string, value: unknown): string {
+        if (key === 'assignedUserId' || key === 'ASSIGNMENT_CHANGE')
+            return value ? this.members().find(member => member.id === value)?.name || 'Former team member' : 'Unassigned';
+        return value === null || value === undefined || value === '' ? 'Not set' : String(value);
+    }
+    describe(activity: TicketActivity): string {
+        if (activity.type === 'ASSIGNMENT_CHANGE')
+            return `Assigned from ${this.value(activity.type, activity.metadata['previous'])} to ${this.value(activity.type, activity.metadata['next'])}`;
+        return activity.content;
+    }
+    changes(activity: TicketActivity): string[] {
+        if (activity.type === 'ASSIGNMENT_CHANGE')
+            return [this.describe(activity)];
+        if (activity.type === 'STATUS_CHANGE')
+            return [`${this.value('status', activity.metadata['previous'])} → ${this.value('status', activity.metadata['next'])}`];
+        return Object.entries(activity.metadata).map(([key, change]) => {
+            const values = change as {
+                previous?: unknown;
+                next?: unknown;
+            };
+            const label = ({ dueDate: 'Due date', title: 'Title', description: 'Description', category: 'Category', priority: 'Priority' } as Record<string, string>)[key] || key;
+            return `${label}: ${this.value(key, values.previous)} → ${this.value(key, values.next)}`;
+        });
+    }
+}

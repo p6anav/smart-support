@@ -1,5 +1,7 @@
 # SupportDesk AI assessment audit
 
+**Historical baseline:** remediation and current verification results are tracked in [REMEDIATION_STATUS.md](REMEDIATION_STATUS.md).
+
 Audit date: 30 November 2026. Verdict: **core functionality works, but the project does not yet meet full production-quality acceptance.** No application fixes were made during this audit. Temporary API/browser test tickets were removed.
 
 ## Scope and evidence
@@ -20,7 +22,7 @@ Three simultaneous valid `POST /api/tickets` requests produced **500, 500, 201**
 
 The sequence prevents duplicate IDs among successful inserts, but concurrent request reliability fails acceptance. `TicketService.create` wraps an already atomic nested create in an interactive transaction using unconfigured transaction defaults. Investigate pool/transaction contention, remove unnecessary interactive wrappers where nested writes already provide atomicity, and configure bounded waiting/retry/error handling as appropriate. Do not treat ID uniqueness alone as successful concurrency handling.
 
-Source: `backend/src/services/ticket.service.ts:31`, `backend/src/repositories/ticket.repository.ts:9`. Evidence: [API results](audit/api-results.json), failed existing database integration run observed in the terminal.
+Source: `backend/src/services/ticket.service.ts:31`, `backend/src/repositories/ticket.repository.ts:9`. Evidence: [API results](audit/baseline/api-results.json), failed existing database integration run observed in the terminal.
 
 ### F2 Medium severity — restored dropdowns disagree with applied filters
 
@@ -28,13 +30,13 @@ Set status In Progress and priority High, open details, then return to the list.
 
 Dynamic option creation and direct `[value]` binding need reliable control synchronization, such as properly bound form controls. This is a **presentation failure**, not loss of the saved store state.
 
-Source: `frontend/src/app/features/tickets/ticket-list.page.html:4`. Evidence: [filter/store comparison](audit/accessibility-results.json), [reload follow-up](audit/browser-followup.json).
+Source: `frontend/src/app/features/tickets/ticket-list.page.html:4`. Evidence: [filter/store comparison](audit/baseline/accessibility-results.json), [reload follow-up](audit/baseline/browser-followup.json).
 
 ### F3 Medium severity — failed mutations leave misleading control values
 
 Injected HTTP 503 responses for status/assignment operations. The database and store correctly remained Open/unassigned, but the status selector displayed In Progress and the assignee selector displayed the rejected user. The status badge still said Open. Error handling therefore protects data but leaves contradictory UI until the controls are reset or the page is reopened.
 
-Source: `frontend/src/app/features/tickets/ticket-detail.page.ts:26` and its template controls. Evidence: [failure UI results](audit/failure-ui-results.json).
+Source: `frontend/src/app/features/tickets/ticket-detail.page.ts:26` and its template controls. Evidence: [failure UI results](audit/baseline/failure-ui-results.json).
 
 ### F4 Medium severity — closed mobile sidebar receives invisible keyboard focus
 
@@ -42,19 +44,19 @@ At 390px, two Tab presses focused the SupportDesk brand link inside the closed s
 
 Use an appropriate hidden/inert state or equivalent responsive focus management, expose expanded state, and verify focus restoration. This prevents a WCAG keyboard-accessibility pass.
 
-Source: `frontend/src/app/layout/sidebar.component.css:1`, `sidebar.component.html:1`, `header.component.ts:6`. Evidence: [mobile focus coordinates](audit/accessibility-results.json).
+Source: `frontend/src/app/layout/sidebar.component.css:1`, `sidebar.component.html:1`, `header.component.ts:6`. Evidence: [mobile focus coordinates](audit/baseline/accessibility-results.json).
 
 ### F5 Medium severity — high-priority queue link includes every priority
 
 Dashboard “High-priority queue → View queue” clears filters and sorts by priority; it does not restrict the list. The browser showed Critical, High, Medium and Low tickets. The dashboard count and its three preview records are correct, but the linked destination does not represent the named queue.
 
-Source: `frontend/src/app/features/dashboard/dashboard.page.ts:12`. Evidence: [queue contents](audit/browser-followup.json).
+Source: `frontend/src/app/features/dashboard/dashboard.page.ts:12`. Evidence: [queue contents](audit/baseline/browser-followup.json).
 
 ### F6 Low severity — breadcrumb does not react to route changes
 
 On `/dashboard`, the breadcrumb remained “Tickets”. HeaderComponent reads Router.url directly in an OnPush template without subscribing to navigation state. The mismatch was visible in the desktop screenshot and repeated after navigation.
 
-Source: `frontend/src/app/layout/header.component.ts:6`. Evidence: [breadcrumb result](audit/browser-followup.json).
+Source: `frontend/src/app/layout/header.component.ts:6`. Evidence: [breadcrumb result](audit/baseline/browser-followup.json).
 
 ### F7 Assessment gap — all writable signals are not private globally
 

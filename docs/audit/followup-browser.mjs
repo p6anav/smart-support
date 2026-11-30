@@ -1,6 +1,6 @@
 import {connect} from './cdp.mjs';
 import {writeFileSync} from 'node:fs';
-const c=await connect();await c.send('Page.enable');await c.send('Runtime.enable');await c.send('Network.enable');
+const c=await connect(process.env.AUDIT_ORIGIN || 'http://localhost:4200');await c.send('Page.enable');await c.send('Runtime.enable');await c.send('Network.enable');
 await c.send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
 const evidence={};
 await c.navigate('/tickets');await c.wait('!!document.querySelector("#filter-status")','filters');

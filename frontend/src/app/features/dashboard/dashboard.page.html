@@ -1,10 +1,160 @@
-<div class="page-header"><div><div class="eyebrow welcome">YOUR SUPPORT WORKSPACE</div><h1>Every issue. A clear next step.</h1><p>Keep a pulse on your queue and help your team move work forward.</p></div><a class="btn btn-primary" routerLink="/tickets/new"><app-icon name="plus"/>Create ticket</a></div>
+<div class="page-header">
+  <div>
+    <div class="eyebrow welcome">YOUR SUPPORT WORKSPACE</div>
+    <h1>Every issue. A clear next step.</h1>
+    <p>Keep a pulse on your queue and help your team move work forward.</p>
+  </div>
+  <a class="btn btn-primary" routerLink="/tickets/new">
+    <app-icon name="plus"/>
+    Create ticket
+  </a>
+</div>
 <app-state-banner [loading]="store.loading()" [error]="store.error()" (retry)="store.retry()"/>
 @if (!store.loading()) {
-<div class="overview-label"><h2>Dashboard overview</h2><span><i></i> Live workspace data</span></div>
-<div class="kpi-grid"><app-kpi-card label="Total tickets" [value]="stats().total" note="Across your workspace" icon="ticket"/>@for (status of stats().statuses; track status.label) {<app-kpi-card [label]="status.label" [value]="status.count" [note]="status.label === 'Open' ? 'Ready for triage' : status.label === 'In Progress' ? 'Your team is on it' : status.label === 'Resolved' ? 'Solutions delivered' : 'Work completed'" [icon]="status.label === 'Resolved' || status.label === 'Closed' ? 'check' : 'clock'"/>}<app-kpi-card label="High priority" [value]="stats().highPriority.length" note="High & critical tickets" icon="alert" tone="warning"/><app-kpi-card label="Overdue" [value]="stats().overdue.length" note="Needs your attention" icon="clock" tone="warning"/></div>
-<div class="charts-grid"><section class="card trend-card"><div class="section-heading"><div><h2>Ticket activity</h2><p>A six-month view of incoming and resolved issues</p></div><span class="period-label">Last 6 months</span></div><div class="chart-padding"><app-trend-chart [months]="stats().months"/></div></section>
-<section class="card distribution-card"><div class="section-heading"><div><h2>Ticket breakdown</h2><p>A snapshot of where things stand</p></div><app-icon name="chart"/></div><div class="distribution-body"><h3>By status <span>{{stats().total}} total</span></h3><div class="status-stack" aria-hidden="true">@for (status of stats().statuses; track status.label) {<div [class]="'segment seg-' + $index" [style.flex-grow]="status.count"></div>}</div><ul class="distribution-list">@for (status of stats().statuses; track status.label) {<li><span><i [class]="'legend-dot seg-' + $index"></i>{{status.label}}</span><strong>{{status.count}}</strong></li>}</ul><div class="priority-section"><h3>By priority</h3><div class="priority-bars">@for (priority of stats().priorities; track priority.label) {<div class="priority-row"><span>{{priority.label}}</span><div class="priority-track"><i [class]="'priority-fill fill-' + priority.label.toLowerCase()" [style.width.%]="stats().total ? priority.count / stats().total * 100 : 0"></i></div><strong>{{priority.count}}</strong></div>}</div></div></div></section></div>
-<section class="card recent-card"><div class="section-heading"><div><h2>Recently updated tickets</h2><p>The latest movement in your support queue</p></div><a class="text-link" routerLink="/tickets">View all tickets<app-icon name="arrow"/></a></div>@if (stats().recent.length) {<app-ticket-table [tickets]="stats().recent" [members]="store.teamMembers()" [compact]="true"/>} @else {<div class="empty-state"><app-icon name="ticket"/><h2>Your queue is clear</h2><p>Create your first ticket to get started.</p><a class="btn" routerLink="/tickets/new">Create a ticket</a></div>}</section>
-<div class="attention-grid"><section class="card attention-card"><div class="section-heading"><h2><span class="attention-dot high"></span>High-priority queue <span class="attention-count">{{stats().highPriority.length}}</span></h2><a routerLink="/tickets" class="text-link" (click)="viewFiltered('priority')">View queue<app-icon name="arrow"/></a></div>@for (ticket of stats().highPriority.slice(0, 3); track ticket.id) {<a class="attention-ticket" [routerLink]="['/tickets', ticket.id]"><span><small>{{ticket.id}} · {{ticket.priority}}</small><strong>{{ticket.title}}</strong></span><app-icon name="chevron"/></a>} @empty {<p class="attention-empty">No high-priority tickets. You're all caught up.</p>}</section><section class="card attention-card"><div class="section-heading"><h2><span class="attention-dot overdue"></span>Overdue tickets <span class="attention-count">{{stats().overdue.length}}</span></h2><span class="small muted">Open work past its due date</span></div>@for (ticket of stats().overdue.slice(0, 3); track ticket.id) {<a class="attention-ticket" [routerLink]="['/tickets', ticket.id]"><span><small class="overdue-text">{{ticket.id}} · Overdue</small><strong>{{ticket.title}}</strong></span><app-icon name="chevron"/></a>} @empty {<p class="attention-empty">No overdue tickets. Right on track.</p>}</section></div>
+  <div class="overview-label">
+    <h2>Dashboard overview</h2>
+    <span>
+      <i></i>
+      Live workspace data
+    </span>
+  </div>
+  <div class="kpi-grid">
+    <app-kpi-card label="Total tickets" [value]="stats().total" note="Across your workspace" icon="ticket"/>
+    @for (status of stats().statuses; track status.label) {
+      <app-kpi-card [label]="status.label" [value]="status.count" [note]="status.label === 'Open' ? 'Ready for triage' : status.label === 'In Progress' ? 'Your team is on it' : status.label === 'Resolved' ? 'Solutions delivered' : 'Work completed'" [icon]="status.label === 'Resolved' || status.label === 'Closed' ? 'check' : 'clock'"/>
+    }
+    <app-kpi-card label="High priority" [value]="stats().highPriority.length" note="High & critical tickets" icon="alert" tone="warning"/>
+    <app-kpi-card label="Overdue" [value]="stats().overdue.length" note="Needs your attention" icon="clock" tone="warning"/>
+  </div>
+  <div class="charts-grid">
+    <section class="card trend-card">
+      <div class="section-heading">
+        <div>
+          <h2>Ticket activity</h2>
+          <p>A six-month view of incoming and resolved issues</p>
+        </div>
+        <span class="period-label">Last 6 months</span>
+      </div>
+      <div class="chart-padding">
+        <app-trend-chart [months]="stats().months"/>
+      </div>
+    </section>
+    <section class="card distribution-card">
+      <div class="section-heading">
+        <div>
+          <h2>Ticket breakdown</h2>
+          <p>A snapshot of where things stand</p>
+        </div>
+        <app-icon name="chart"/>
+      </div>
+      <div class="distribution-body">
+        <h3>
+          By status
+          <span>{{stats().total}} total</span>
+        </h3>
+        <div class="status-stack" aria-hidden="true">
+          @for (status of stats().statuses; track status.label) {
+            <div [class]="'segment seg-' + $index" [style.flex-grow]="status.count"></div>
+          }
+        </div>
+        <ul class="distribution-list">
+          @for (status of stats().statuses; track status.label) {
+            <li>
+              <span>
+                <i [class]="'legend-dot seg-' + $index"></i>
+                {{status.label}}
+              </span>
+              <strong>{{status.count}}</strong>
+            </li>
+          }
+        </ul>
+        <div class="priority-section">
+          <h3>By priority</h3>
+          <div class="priority-bars">
+            @for (priority of stats().priorities; track priority.label) {
+              <div class="priority-row">
+                <span>{{priority.label}}</span>
+                <div class="priority-track">
+                  <i [class]="'priority-fill fill-' + priority.label.toLowerCase()" [style.width.%]="stats().total ? priority.count / stats().total * 100 : 0"></i>
+                </div>
+                <strong>{{priority.count}}</strong>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section class="card recent-card">
+    <div class="section-heading">
+      <div>
+        <h2>Recently updated tickets</h2>
+        <p>The latest movement in your support queue</p>
+      </div>
+      <a class="text-link" routerLink="/tickets">
+        View all tickets
+        <app-icon name="arrow"/>
+      </a>
+    </div>
+    @if (stats().recent.length) {
+      <app-ticket-table [tickets]="stats().recent" [members]="store.teamMembers()" [compact]="true"/>
+    }
+    @else {
+      <div class="empty-state">
+        <app-icon name="ticket"/>
+        <h2>Your queue is clear</h2>
+        <p>Create your first ticket to get started.</p>
+        <a class="btn" routerLink="/tickets/new">Create a ticket</a>
+      </div>
+    }
+  </section>
+  <div class="attention-grid">
+    <section class="card attention-card">
+      <div class="section-heading">
+        <h2>
+          <span class="attention-dot high"></span>
+          High-priority queue
+          <span class="attention-count">{{stats().highPriority.length}}</span>
+        </h2>
+        <a routerLink="/tickets" class="text-link" (click)="viewFiltered('priority')">
+          View queue
+          <app-icon name="arrow"/>
+        </a>
+      </div>
+      @for (ticket of stats().highPriority.slice(0, 3); track ticket.id) {
+        <a class="attention-ticket" [routerLink]="['/tickets', ticket.id]">
+          <span>
+            <small>{{ticket.id}} · {{ticket.priority}}</small>
+            <strong>{{ticket.title}}</strong>
+          </span>
+          <app-icon name="chevron"/>
+        </a>
+      }
+      @empty {
+        <p class="attention-empty">No high-priority tickets. You're all caught up.</p>
+      }
+    </section>
+    <section class="card attention-card">
+      <div class="section-heading">
+        <h2>
+          <span class="attention-dot overdue"></span>
+          Overdue tickets
+          <span class="attention-count">{{stats().overdue.length}}</span>
+        </h2>
+        <span class="small muted">Open work past its due date</span>
+      </div>
+      @for (ticket of stats().overdue.slice(0, 3); track ticket.id) {
+        <a class="attention-ticket" [routerLink]="['/tickets', ticket.id]">
+          <span>
+            <small class="overdue-text">{{ticket.id}} · Overdue</small>
+            <strong>{{ticket.title}}</strong>
+          </span>
+          <app-icon name="chevron"/>
+        </a>
+      }
+      @empty {
+        <p class="attention-empty">No overdue tickets. Right on track.</p>
+      }
+    </section>
+  </div>
 }

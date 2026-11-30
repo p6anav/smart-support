@@ -1,7 +1,8 @@
 import {writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {connect} from './cdp.mjs';
-const c=await connect(),results=[],requests=[],responses=[],errors=[],logs=[];
+const origin=process.env.AUDIT_ORIGIN || 'http://localhost:4200';
+const c=await connect(origin),results=[],requests=[],responses=[],errors=[],logs=[];
 let failAi=false,id,baseline;const marker='BROWSER-AUDIT-'+Date.now();const today=new Date().toISOString().slice(0,10);
 c.on(event=>{
  const p=event.params;
@@ -21,6 +22,7 @@ const text=selector=>c.evaluate(`document.querySelector(${JSON.stringify(selecto
 const clientNav=async href=>{await c.click(`a[href="${href}"]`);await c.wait(`location.pathname===${JSON.stringify(href)}`,'client navigation '+href);const selector=href==='/dashboard'?'app-dashboard-page':href==='/tickets'?'app-ticket-list':href==='/tickets/new'?'app-ticket-form':'app-ticket-detail';await c.wait(`!!document.querySelector('${selector}')&&!document.querySelector('.loading-block')`,'page ready');};
 const screenshot=async name=>{const s=await c.send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync('docs/audit/'+name+'.png',Buffer.from(s.data,'base64'));};
 try{
+ await c.evaluate('sessionStorage.clear()');
  await c.navigate('/dashboard');await c.wait('document.querySelectorAll("app-kpi-card").length===7','dashboard cards');
  const initialTickets=await(await fetch('http://127.0.0.1:3100/api/tickets')).json();baseline=initialTickets.length;
  await check('Dashboard seven KPIs match independently computed live values',async()=>{const kpis=await c.evaluate('[...document.querySelectorAll("app-kpi-card strong")].map(e=>Number(e.textContent))');const expected=[baseline,...['Open','In Progress','Resolved','Closed'].map(s=>initialTickets.filter(t=>t.status===s).length),initialTickets.filter(t=>['High','Critical'].includes(t.priority)).length,initialTickets.filter(t=>t.dueDate&&t.dueDate.slice(0,10)<today&&!['Resolved','Closed'].includes(t.status)).length];assert.deepEqual(kpis,expected);await screenshot('dashboard-desktop');return {expected,kpis};});
@@ -47,7 +49,7 @@ try{
  await c.click('tbody .ticket-cell a');await c.wait(`location.pathname==='/tickets/${id}'`,'open details');await c.wait('!!document.querySelector("#detail-status")','detail controls');
  const users=await(await fetch('http://127.0.0.1:3100/api/users')).json();
  await check('Change status and assignment and post a comment from UI',async()=>{await c.fill('#detail-status','In Progress');await c.wait('document.querySelector("app-status-badge")?.textContent.includes("In Progress")','updated status');await c.wait('!document.querySelector("#detail-assignee").disabled','mutation finished');await c.fill('#detail-assignee',users[0].id);await c.wait('!document.querySelector("#detail-assignee").disabled','assignment finished');await c.fill('#comment-content','Browser audit comment: issue reproduced.');await c.click('.comment-form button[type=submit]');await c.wait('document.querySelector(".conversation-body")?.textContent.includes("Browser audit comment")','comment appears');});
- await check('Timeline contains creation/status/assignment/comment audit',async()=>{const content=await text('.timeline');for(const expected of ['Created this ticket','Changed status from Open to In Progress','Changed ticket assignment','Browser audit comment'])assert(content.includes(expected),expected);await screenshot('ticket-details-desktop');});
+ await check('Timeline contains creation/status/assignment/comment audit',async()=>{const content=await text('.timeline');for(const expected of ['Created this ticket','Changed status from Open to In Progress','Assigned from','Browser audit comment'])assert(content.includes(expected),expected);assert(content.includes(users[0].name));await screenshot('ticket-details-desktop');});
  await check('Back navigation preserves all filters and reflects new state',async()=>{await c.click('.back-link');await c.wait('location.pathname==="/tickets"','back to list');assert.equal(await c.evaluate('sessionStorage.getItem("supportdesk.filters")'),savedFilters);await c.wait('document.querySelectorAll("tbody tr").length===0','old filters exclude changed ticket');await c.fill('#filter-status','In Progress');await c.fill('#filter-assignee',users[0].id);await c.wait('document.querySelectorAll("tbody tr").length===1','updated filters');const row=await text('tbody');assert(row.includes('In Progress'));assert(row.includes(users[0].name));});
  await check('Edit route reused form changes priority/title with audit history',async()=>{await c.click(`a[aria-label="Edit ${id}"]`);await c.wait('!!document.querySelector("#ticket-title")','edit form');assert.equal(await c.evaluate('document.querySelector("#ticket-title").value'),marker);await c.fill('#ticket-title',marker+' edited');await c.fill('#ticket-priority','High');await c.click('button[type=submit]');await c.wait(`location.pathname==='/tickets/${id}'`,'edit save');await c.wait('document.querySelector("h1")?.textContent.includes("edited")','edited title');assert((await text('.timeline')).includes('updated'));});
  const beforeResolution=await(await fetch('http://127.0.0.1:3100/api/dashboard/summary')).json();
@@ -67,5 +69,5 @@ finally{
  const owned=await(await fetch('http://127.0.0.1:3100/api/tickets?search='+encodeURIComponent(marker))).json();
  for(const ticket of owned)if(ticket.title.startsWith(marker))await fetch('http://127.0.0.1:3100/api/tickets/'+ticket.id,{method:'DELETE'});
  const finalTickets=await(await fetch('http://127.0.0.1:3100/api/tickets')).json();results.push({name:'Browser temporary-ticket cleanup',status:finalTickets.length===baseline?'PASS':'FAIL',detail:{baseline,final:finalTickets.length}});
- writeFileSync('docs/audit/browser-results.json',JSON.stringify({environment:'Headless Microsoft Edge via Chrome DevTools Protocol; live Angular dev SSR server',at:new Date().toISOString(),results,requests,responses,errors,warnings:logs},null,2));console.log(JSON.stringify({passed:results.filter(r=>r.status==='PASS').length,failed:results.filter(r=>r.status==='FAIL').length}));c.close();
+ writeFileSync('docs/audit/browser-results.json',JSON.stringify({environment:'Headless Microsoft Edge via Chrome DevTools Protocol; '+origin,at:new Date().toISOString(),results,requests,responses,errors,warnings:logs},null,2));console.log(JSON.stringify({passed:results.filter(r=>r.status==='PASS').length,failed:results.filter(r=>r.status==='FAIL').length}));c.close();
 }

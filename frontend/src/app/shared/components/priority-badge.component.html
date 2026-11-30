@@ -1,0 +1,4 @@
+<span [class]="'badge priority-' + value().toLowerCase()">
+  <span aria-hidden="true">{{ value() === 'Critical' ? '⏫' : value() === 'High' ? '↑' : value() === 'Low' ? '↓' : '−' }}</span>
+  {{ value() }}
+</span>

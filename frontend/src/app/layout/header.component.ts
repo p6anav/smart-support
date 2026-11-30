@@ -1,11 +1,23 @@
-import { ChangeDetectionStrategy, Component, inject, output, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, output, signal, viewChild } from '@angular/core';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { filter, map } from 'rxjs';
 import { TicketStore } from '../core/state/ticket.store';
 import { IconComponent } from '../shared/components/icon.component';
-@Component({selector: 'app-header', imports: [IconComponent, RouterLink], changeDetection: ChangeDetectionStrategy.OnPush,
- template: `<header class="topbar"><button class="icon-btn mobile-menu" aria-label="Open navigation" (click)="menu.emit()"><app-icon name="menu"/></button><div class="breadcrumb"><a routerLink="/dashboard">Workspace</a><span>/</span><strong>{{router.url.startsWith('/dashboard') ? 'Overview' : 'Tickets'}}</strong></div><form class="global-search" (submit)="search($event)"><app-icon name="search"/><input aria-label="Search all tickets by title or ID" placeholder="Search tickets…" [value]="query()" (input)="query.set($any($event.target).value)"><kbd>↵</kbd></form><span class="environment"><i></i> Team workspace</span><span class="avatar header-avatar" aria-label="Alex Morgan">AM</span></header>`,
- styles: ['.topbar{height:72px;border-bottom:1px solid var(--border);background:#fff;display:flex;align-items:center;gap:24px;padding:0 36px}.breadcrumb{display:flex;gap:12px;align-items:center;font-size:11px}.breadcrumb a{color:var(--ink-secondary);text-decoration:none}.breadcrumb>span{color:#94a3b8}.breadcrumb strong{font-weight:550}.global-search{margin-left:auto;width:260px;display:flex;align-items:center;gap:8px;color:var(--ink-secondary);border:1px solid var(--border-soft);border-radius:6px;padding:7px 9px;background:#f8fafc}.global-search app-icon{width:15px;height:15px}.global-search input{width:100%;border:0;padding:0;background:transparent;min-width:0;font-size:11px}.global-search kbd{font-size:10px;border:1px solid var(--border);border-radius:3px;padding:0 4px}.environment{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--ink-secondary);white-space:nowrap}.environment i{width:5px;height:5px;border-radius:50%;background:#15803d}.header-avatar{width:29px;height:29px;font-size:10px}.mobile-menu{display:none}@media(max-width:1100px){.environment{display:none}.topbar{padding:0 24px}}@media(max-width:800px){.mobile-menu{display:flex}.topbar{padding:0 18px;gap:12px;height:62px}.global-search{width:180px}.header-avatar{display:none}}@media(max-width:480px){.breadcrumb{display:none}.global-search{width:auto;flex:1}}']})
+@Component({ selector: 'app-header', imports: [IconComponent, RouterLink], changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './header.component.html',
+    styleUrl: './header.component.css' })
 export class HeaderComponent {
-  readonly router = inject(Router); private readonly store = inject(TicketStore); readonly menu = output<void>(); readonly query = signal('');
-  search(event: Event) { event.preventDefault(); this.store.updateFilters({search: this.query()}); void this.router.navigateByUrl('/tickets'); }
+    private readonly router = inject(Router);
+    private readonly store = inject(TicketStore);
+    readonly menu = output<void>();
+    readonly menuExpanded = input(false);
+    private readonly menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
+    private readonly _query = signal('');
+    readonly query = this._query.asReadonly();
+    private readonly currentUrl = toSignal(this.router.events.pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd), map(event => event.urlAfterRedirects)), { initialValue: this.router.url });
+    readonly pageLabel = computed(() => this.currentUrl().startsWith('/dashboard') ? 'Overview' : 'Tickets');
+    setQuery(value: string) { this._query.set(value); }
+    focusMenu() { this.menuButton()?.nativeElement.focus(); }
+    search(event: Event) { event.preventDefault(); this.store.updateFilters({ search: this.query() }); void this.router.navigateByUrl('/tickets'); }
 }

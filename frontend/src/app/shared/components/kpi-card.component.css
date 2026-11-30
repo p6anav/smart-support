@@ -1,0 +1,23 @@
+:host { min-width:0; }
+.kpi { padding:18px 20px; height:100%; position:relative; }
+.kpi-top {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  align-items:center;
+  color:var(--ink-secondary);
+  font-size:12px;
+  font-weight:500;
+}
+.kpi-top app-icon { width:16px; height:16px; }
+.kpi strong {
+  display:block;
+  font-size:30px;
+  letter-spacing:-1px;
+  font-weight:650;
+  margin:15px 0 6px;
+  font-variant-numeric:tabular-nums;
+}
+.kpi-note { font-size:10px; color:var(--ink-secondary); }
+.warning strong { color:var(--priority-high); }
+.warning .kpi-top app-icon { color:var(--priority-high); }

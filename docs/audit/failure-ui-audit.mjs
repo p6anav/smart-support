@@ -1,6 +1,6 @@
 import {connect} from './cdp.mjs';
 import {writeFileSync} from 'node:fs';
-const c=await connect();await c.send('Page.enable');await c.send('Runtime.enable');await c.send('Network.enable');await c.send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+const c=await connect(process.env.AUDIT_ORIGIN || 'http://localhost:4200');await c.send('Page.enable');await c.send('Runtime.enable');await c.send('Network.enable');await c.send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
 const result={};const marker='FAILURE-AUDIT-'+Date.now();let id;
 try{
  const response=await fetch('http://127.0.0.1:3100/api/tickets',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({title:marker,description:'Temporary audit of failed controls and AI resolution advice.',category:'Technical Issue',priority:'Medium'})});

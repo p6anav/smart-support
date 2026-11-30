@@ -1,0 +1,11 @@
+dialog {
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:0;
+  max-width:440px;
+  width:calc(100% - 32px);
+  color:var(--ink-primary);
+}
+dialog::backdrop { background:rgb(15 23 42 / .45); }
+.dialog-body { padding:28px; }
+p { color:var(--ink-secondary); line-height:1.7; }

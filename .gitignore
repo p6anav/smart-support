@@ -7,3 +7,4 @@ out-tsc/
 !.env.example
 coverage/
 *.log
+.npm-cache/

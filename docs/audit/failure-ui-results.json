@@ -4,14 +4,12 @@
     "solutions": 3
   },
   "failedStatus": {
-    "displayedSelector": "In Progress",
-    "header": "Open",
-    "store": "Open",
+    "displayedSelector": "Open",
+    "header": " Open\n",
     "error": "Audit simulated mutation failureTry again"
   },
   "failedAssignment": {
-    "displayedSelector": "10000000-0000-4000-8000-000000000001",
-    "store": null,
+    "displayedSelector": "",
     "error": "Audit simulated mutation failureTry again"
   },
   "database": {

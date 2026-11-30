@@ -1,0 +1,16 @@
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<app-sidebar [open]="menuOpen()" (close)="closeMenu()"/>
+<div class="app-main">
+  <app-header [menuExpanded]="menuOpen()" (menu)="toggleMenu()"/>
+  <main id="main-content" tabindex="-1">
+    <router-outlet/>
+  </main>
+  <footer class="app-footer">
+    <span>
+      SupportDesk AI
+      <span class="footer-divider" aria-hidden="true">/</span>
+      A clearer path to resolution.
+    </span>
+    <span>Built for people. Assisted by AI.</span>
+  </footer>
+</div>

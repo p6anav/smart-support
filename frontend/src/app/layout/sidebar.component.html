@@ -1,8 +1,64 @@
-<aside class="sidebar" [class.mobile-open]="open()" aria-label="Workspace navigation">
-  <a class="brand" routerLink="/dashboard" (click)="close.emit()"><span class="brand-mark"><app-icon name="headset"/></span><span>SupportDesk<span class="brand-ai">AI</span></span></a>
-  <div class="workspace"><span class="workspace-mark">S</span><div><strong>Support workspace</strong><span>Team workspace</span></div><span class="workspace-dots" aria-hidden="true">⌄</span></div>
+<aside id="workspace-navigation" class="sidebar" [class.mobile-open]="open()" aria-label="Workspace navigation">
+  <button class="icon-btn sidebar-close" aria-label="Close navigation" (click)="close.emit()">
+    <app-icon name="close"/>
+  </button>
+  <a class="brand" routerLink="/dashboard" (click)="close.emit()">
+    <span class="brand-mark">
+      <app-icon name="headset"/>
+    </span>
+    <span>
+      SupportDesk
+      <span class="brand-ai">AI</span>
+    </span>
+  </a>
+  <div class="workspace">
+    <span class="workspace-mark">S</span>
+    <div>
+      <strong>Support workspace</strong>
+      <span>Team workspace</span>
+    </div>
+    <span class="workspace-dots" aria-hidden="true">⌄</span>
+  </div>
   <span class="nav-label">WORKSPACE</span>
-  <nav><a routerLink="/dashboard" routerLinkActive="active" (click)="close.emit()"><app-icon name="dashboard"/>Overview</a><a routerLink="/tickets" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="close.emit()"><app-icon name="ticket"/>All tickets <span class="nav-count">{{store.tickets().length}}</span></a><a routerLink="/tickets/new" routerLinkActive="active" (click)="close.emit()"><app-icon name="plus"/>Create ticket</a></nav>
-  <div class="sidebar-bottom"><div class="assistant-note"><app-icon name="spark"/><strong>Your team's extra pair of hands.</strong><p>Thoughtful AI assistance.<br>You stay in control.</p><span>MOCK AI ENABLED <i></i></span></div><div class="profile"><span class="avatar">AM</span><div><strong>Alex Morgan</strong><span>Workspace admin</span></div><span class="profile-check" aria-label="Active">●</span></div></div>
+  <nav>
+    <a routerLink="/dashboard" routerLinkActive="active" (click)="close.emit()">
+      <app-icon name="dashboard"/>
+      Overview
+    </a>
+    <a routerLink="/tickets" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="close.emit()">
+      <app-icon name="ticket"/>
+      All tickets
+      <span class="nav-count">{{store.tickets().length}}</span>
+    </a>
+    <a routerLink="/tickets/new" routerLinkActive="active" (click)="close.emit()">
+      <app-icon name="plus"/>
+      Create ticket
+    </a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="assistant-note">
+      <app-icon name="spark"/>
+      <strong>Your team's extra pair of hands.</strong>
+      <p>
+        Thoughtful AI assistance.
+        <br>
+        You stay in control.
+      </p>
+      <span>
+        MOCK AI ENABLED
+        <i></i>
+      </span>
+    </div>
+    <div class="profile">
+      <span class="avatar">AM</span>
+      <div>
+        <strong>Alex Morgan</strong>
+        <span>Workspace admin</span>
+      </div>
+      <span class="profile-check" aria-label="Active">●</span>
+    </div>
+  </div>
 </aside>
-@if (open()) {<button class="sidebar-backdrop" aria-label="Close navigation" (click)="close.emit()"></button>}
+@if (open()) {
+  <button class="sidebar-backdrop" aria-label="Close navigation" (click)="close.emit()"></button>
+}

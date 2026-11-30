@@ -102,17 +102,15 @@ node backend/scripts/generate-sql-seed.mjs
 
 See [API reference](docs/API.md), [performance/SSR verification](docs/PERFORMANCE.md), and [AI workflow report](AI_WORKFLOW_REPORT.md).
 
-Backend build and strict Angular compiler checks (including test source/templates) were executed successfully. Backend unit/HTTP tests were executed; exact final counts are recorded in the workflow report. Full Angular bundle/test execution was attempted but this managed Windows terminal denies esbuild access to an ancestor directory. Execute the documented build/test commands in your normal terminal. Docker's engine was not running in the development session, so database integration, live browser workflows, SSR responses, and Lighthouse scores are **not yet verified**. No measured score is claimed.
+Backend build, Angular strict compilation and optimized production build pass. The real Angular CLI runner passes **21 tests**; the backend suite with PostgreSQL integration passes **13 tests**. The independent API suite passes **26 checks**, and a real Edge browser against production SSR passes **24 checks**. See [remediation status](docs/REMEDIATION_STATUS.md) for the exact fixes and evidence. Lighthouse scores remain unmeasured.
+
+For the managed Windows terminal's esbuild parent-directory restriction, use `powershell -ExecutionPolicy Bypass -File tools/verify.ps1 -Database`. This runs real tests/builds through a temporary workspace drive mapping and removes it afterward. `npm run format` formats source without downloading a formatter.
 
 This is an assessment workspace, not an authenticated multi-tenant deployment. Authentication was explicitly excluded. The current actor is `Workspace agent`, the profile is a seeded workspace identity, and AI is rule-based mock advice. Add access controls before exposing customer data publicly. List filtering/sorting loads the ticket dataset into memory to match the centralized client store; server pagination and database aggregation are the next scale improvements. No optimistic concurrency conflict UI, pagination, attachment uploads, or real language-model integration is included.
 
-Git was initialized, but the managed agent terminal cannot write `.git/index.lock`. To save the implementation from your normal terminal:
+The repository has an initial baseline commit. To save further changes from your normal terminal:
 
 ```powershell
-git add .gitignore package.json package-lock.json docker-compose.yml master-prompt.md backend
-git commit -m "feat(api): add support API and persistent database"
-git add frontend
-git commit -m "feat(web): add Angular support workspace"
-git add README.md docs AI_WORKFLOW_REPORT.md start.ps1
-git commit -m "docs: add setup and verification reports"
+git add .
+git commit -m "fix: resolve audit defects and verify support workflows"
 ```

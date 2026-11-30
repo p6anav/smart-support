@@ -1,6 +1,12 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { IconComponent } from './icon.component';
-@Component({selector: 'app-kpi-card', imports: [IconComponent], changeDetection: ChangeDetectionStrategy.OnPush,
- template: `<article class="card kpi" [class.warning]="tone() === 'warning'"><div class="kpi-top"><span>{{label()}}</span><app-icon [name]="icon()"/></div><strong>{{value()}}</strong><span class="kpi-note">{{note()}}</span></article>`,
- styles: [':host{min-width:0}.kpi{padding:18px 20px;height:100%;position:relative}.kpi-top{display:flex;justify-content:space-between;gap:8px;align-items:center;color:var(--ink-secondary);font-size:12px;font-weight:500}.kpi-top app-icon{width:16px;height:16px}.kpi strong{display:block;font-size:30px;letter-spacing:-1px;font-weight:650;margin:15px 0 6px;font-variant-numeric:tabular-nums}.kpi-note{font-size:10px;color:var(--ink-secondary)}.warning strong{color:var(--priority-high)}.warning .kpi-top app-icon{color:var(--priority-high)}']})
-export class KpiCardComponent { readonly label = input.required<string>(); readonly value = input.required<number>(); readonly note = input(''); readonly icon = input('ticket'); readonly tone = input('default'); }
+@Component({ selector: 'app-kpi-card', imports: [IconComponent], changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './kpi-card.component.html',
+    styleUrl: './kpi-card.component.css' })
+export class KpiCardComponent {
+    readonly label = input.required<string>();
+    readonly value = input.required<number>();
+    readonly note = input('');
+    readonly icon = input('ticket');
+    readonly tone = input('default');
+}

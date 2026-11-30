@@ -1,0 +1,48 @@
+{
+  "before": {
+    "stored": "{\"search\":\"dashboard\",\"category\":\"Technical Issue\",\"status\":\"In Progress\",\"priority\":\"Critical\",\"assignedUserId\":\"10000000-0000-4000-8000-000000000001\",\"dateFrom\":\"\",\"dateTo\":\"\",\"sort\":\"priority\",\"direction\":\"asc\"}",
+    "status": "In Progress"
+  },
+  "afterReload": {
+    "stored": "{\"search\":\"dashboard\",\"category\":\"Technical Issue\",\"status\":\"In Progress\",\"priority\":\"Critical\",\"assignedUserId\":\"10000000-0000-4000-8000-000000000001\",\"dateFrom\":\"\",\"dateTo\":\"\",\"sort\":\"priority\",\"direction\":\"asc\"}",
+    "path": "/tickets/SUP-1001"
+  },
+  "afterBack": {
+    "stored": "{\"search\":\"dashboard\",\"category\":\"Technical Issue\",\"status\":\"In Progress\",\"priority\":\"Critical\",\"assignedUserId\":\"10000000-0000-4000-8000-000000000001\",\"dateFrom\":\"\",\"dateTo\":\"\",\"sort\":\"priority\",\"direction\":\"asc\"}",
+    "status": "",
+    "search": "dashboard"
+  },
+  "breadcrumb": {
+    "path": "/dashboard",
+    "label": "Tickets"
+  },
+  "dashboardHeader": {
+    "h1": "Every issue. A clear next step.",
+    "viewport": 1440
+  },
+  "highPriorityQueue": {
+    "priorities": [
+      "⏫ Critical",
+      "⏫ Critical",
+      "↑ High",
+      "↑ High",
+      "↑ High",
+      "↑ High",
+      "↑ High",
+      "− Medium",
+      "− Medium",
+      "− Medium",
+      "− Medium",
+      "− Medium",
+      "− Medium",
+      "− Medium",
+      "↓ Low",
+      "↓ Low",
+      "↓ Low",
+      "↓ Low",
+      "↓ Low"
+    ],
+    "filters": "{\"search\":\"\",\"category\":\"\",\"status\":\"\",\"priority\":\"\",\"assignedUserId\":\"\",\"dateFrom\":\"\",\"dateTo\":\"\",\"sort\":\"priority\",\"direction\":\"desc\"}"
+  },
+  "assignmentTimeline": []
+}

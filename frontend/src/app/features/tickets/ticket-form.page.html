@@ -1,10 +1,156 @@
-<a class="back-link" [routerLink]="editId ? ['/tickets', editId] : ['/tickets']"><app-icon name="back"/>{{editId ? 'Back to ticket' : 'Back to all tickets'}}</a>
-<div class="page-header"><div><div class="eyebrow form-eyebrow">{{editId ? editId : 'MAKE THE FIRST STEP COUNT'}}</div><h1>{{editId ? 'Edit ticket' : 'Create a ticket'}}</h1><p>{{editId ? 'Keep the details accurate and your team in the loop.' : 'Give your team the context they need to find a solution.'}}</p></div><span class="draft-label"><span></span>{{editId ? 'Editing existing ticket' : 'New ticket'}}</span></div>
+<a class="back-link" [routerLink]="editId ? ['/tickets', editId] : ['/tickets']">
+  <app-icon name="back"/>
+  {{editId ? 'Back to ticket' : 'Back to all tickets'}}
+</a>
+<div class="page-header">
+  <div>
+    <div class="eyebrow form-eyebrow">{{editId ? editId : 'MAKE THE FIRST STEP COUNT'}}</div>
+    <h1>{{editId ? 'Edit ticket' : 'Create a ticket'}}</h1>
+    <p>{{editId ? 'Keep the details accurate and your team in the loop.' : 'Give your team the context they need to find a solution.'}}</p>
+  </div>
+  <span class="draft-label">
+    <span></span>
+    {{editId ? 'Editing existing ticket' : 'New ticket'}}
+  </span>
+</div>
 <app-state-banner [loading]="!!editId && store.loading()" [error]="store.error()" (retry)="store.retry()"/>
-@if (editId && !store.loading() && !initialized()) {<div class="card empty-state"><h2>Ticket not found</h2><p>This ticket may have been deleted.</p><a class="btn" routerLink="/tickets">Back to tickets</a></div>} @else {
-<div class="form-layout"><form class="card ticket-form" [formGroup]="form" (ngSubmit)="save()"><div class="form-section-header"><app-icon name="ticket"/><div><h2>Ticket details</h2><p>A little context goes a long way.</p></div><span>Required fields <span class="required">*</span></span></div><div class="form-body"><div class="field"><label for="ticket-title">Title <span class="required">*</span></label><input id="ticket-title" formControlName="title" placeholder="A short, descriptive summary of the issue" maxlength="160" [attr.aria-invalid]="invalid('title')" aria-describedby="title-help">@if (invalid('title')) {<p id="title-help" class="field-error">Enter a title between 3 and 160 non-whitespace characters.</p>} @else {<p id="title-help" class="field-help">Make it specific so your team can understand it at a glance.</p>}</div>
-<div class="field"><label for="ticket-description">Description <span class="required">*</span></label><textarea id="ticket-description" formControlName="description" rows="8" maxlength="20000" placeholder="What's happening? What did you expect instead?&#10;&#10;Include steps to reproduce, error messages, and any relevant context." [attr.aria-invalid]="invalid('description')" aria-describedby="description-help"></textarea>@if (invalid('description')) {<p id="description-help" class="field-error">Describe the issue using at least 10 non-whitespace characters (maximum 20,000).</p>} @else {<p id="description-help" class="field-help">Be clear and thorough. Our AI assistant can help with the next steps.</p>}</div>
-<div class="form-divider"></div><div class="field-grid"><div class="field"><label for="ticket-category">Category <span class="required">*</span></label><select id="ticket-category" formControlName="category">@for (value of categories; track value) {<option [value]="value">{{value}}</option>}</select></div><div class="field"><label for="ticket-priority">Priority <span class="required">*</span></label><select id="ticket-priority" formControlName="priority">@for (value of priorities; track value) {<option [value]="value">{{value}}</option>}</select></div><div class="field"><label for="ticket-status">Status <span class="required">*</span></label><select id="ticket-status" formControlName="status">@for (value of statuses; track value) {<option [value]="value">{{value}}</option>}</select></div><div class="field"><label for="ticket-assignee">Assigned to</label><select id="ticket-assignee" formControlName="assignedUserId"><option value="">Unassigned</option>@for (user of store.teamMembers(); track user.id) {<option [value]="user.id">{{user.name}}</option>}</select></div><div class="field"><label for="ticket-due">Due date <span class="optional">(optional)</span></label><input id="ticket-due" type="date" formControlName="dueDate" [attr.aria-invalid]="invalid('dueDate')" aria-describedby="due-help">@if (invalid('dueDate')) {<p id="due-help" class="field-error">Choose a valid date of today or later.</p>} @else {<p id="due-help" class="field-help">{{editId ? 'You may keep the original due date. A new date must be today or later.' : 'Dates use UTC. Choose today or a future date.'}}</p>}</div></div>
-@if (applied()) {<div class="applied-notice" role="status"><app-icon name="check"/>AI category and priority applied. Review them before saving.</div>}
-<div class="form-actions"><a class="btn" [routerLink]="editId ? ['/tickets', editId] : ['/tickets']">Cancel</a><button class="btn btn-primary" type="submit" [disabled]="store.mutating() || (!!editId && !initialized())">@if (store.mutating()) {<span class="spinner"></span>} @else {<app-icon [name]="editId ? 'check' : 'plus'"/>}{{store.mutating() ? 'Saving…' : editId ? 'Save changes' : 'Create ticket'}}</button></div></div></form><aside class="form-aside"><app-ai-assistant-panel [disabled]="form.controls.title.invalid || form.controls.description.invalid" (analyze)="analyze()" (apply)="apply($event)"/><div class="writing-tips"><span class="eyebrow">A GREAT TICKET STARTS WITH</span><ul><li>A clear description of the problem</li><li>Steps to reproduce the issue</li><li>Expected and actual behavior</li><li>The impact on your team or customers</li></ul></div></aside></div>
+@if (editId && !store.loading() && !initialized()) {
+  <div class="card empty-state">
+    <h2>Ticket not found</h2>
+    <p>This ticket may have been deleted.</p>
+    <a class="btn" routerLink="/tickets">Back to tickets</a>
+  </div>
+}
+@else {
+  <div class="form-layout">
+    <form class="card ticket-form" [formGroup]="form" (ngSubmit)="save()">
+      <div class="form-section-header">
+        <app-icon name="ticket"/>
+        <div>
+          <h2>Ticket details</h2>
+          <p>A little context goes a long way.</p>
+        </div>
+        <span>
+          Required fields
+          <span class="required">*</span>
+        </span>
+      </div>
+      <div class="form-body">
+        <div class="field">
+          <label for="ticket-title">
+            Title
+            <span class="required">*</span>
+          </label>
+          <input id="ticket-title" formControlName="title" placeholder="A short, descriptive summary of the issue" maxlength="160" [attr.aria-invalid]="invalid('title')" aria-describedby="title-help">
+          @if (invalid('title')) {
+            <p id="title-help" class="field-error">Enter a title between 3 and 160 non-whitespace characters.</p>
+          }
+          @else {
+            <p id="title-help" class="field-help">Make it specific so your team can understand it at a glance.</p>
+          }
+        </div>
+        <div class="field">
+          <label for="ticket-description">
+            Description
+            <span class="required">*</span>
+          </label>
+          <textarea id="ticket-description" formControlName="description" rows="8" maxlength="20000" placeholder="What's happening? What did you expect instead?&#10;&#10;Include steps to reproduce, error messages, and any relevant context." [attr.aria-invalid]="invalid('description')" aria-describedby="description-help"></textarea>
+          @if (invalid('description')) {
+            <p id="description-help" class="field-error">Describe the issue using at least 10 non-whitespace characters (maximum 20,000).</p>
+          }
+          @else {
+            <p id="description-help" class="field-help">Be clear and thorough. Our AI assistant can help with the next steps.</p>
+          }
+        </div>
+        <div class="form-divider"></div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="ticket-category">
+              Category
+              <span class="required">*</span>
+            </label>
+            <select id="ticket-category" formControlName="category">
+              @for (value of categories; track value) {
+                <option [value]="value">{{value}}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="ticket-priority">
+              Priority
+              <span class="required">*</span>
+            </label>
+            <select id="ticket-priority" formControlName="priority">
+              @for (value of priorities; track value) {
+                <option [value]="value">{{value}}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="ticket-status">
+              Status
+              <span class="required">*</span>
+            </label>
+            <select id="ticket-status" formControlName="status">
+              @for (value of statuses; track value) {
+                <option [value]="value">{{value}}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="ticket-assignee">Assigned to</label>
+            <select id="ticket-assignee" formControlName="assignedUserId">
+              <option value="">Unassigned</option>
+              @for (user of store.teamMembers(); track user.id) {
+                <option [value]="user.id">{{user.name}}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="ticket-due">
+              Due date
+              <span class="optional">(optional)</span>
+            </label>
+            <input id="ticket-due" type="date" formControlName="dueDate" [attr.aria-invalid]="invalid('dueDate')" aria-describedby="due-help">
+            @if (invalid('dueDate')) {
+              <p id="due-help" class="field-error">Choose a valid date of today or later.</p>
+            }
+            @else {
+              <p id="due-help" class="field-help">{{editId ? 'You may keep the original due date. A new date must be today or later.' : 'Dates use UTC. Choose today or a future date.'}}</p>
+            }
+          </div>
+        </div>
+        @if (applied()) {
+          <div class="applied-notice" role="status">
+            <app-icon name="check"/>
+            AI category and priority applied. Review them before saving.
+          </div>
+        }
+        <div class="form-actions">
+          <a class="btn" [routerLink]="editId ? ['/tickets', editId] : ['/tickets']">Cancel</a>
+          <button class="btn btn-primary" type="submit" [disabled]="store.mutating() || (!!editId && !initialized())">
+            @if (store.mutating()) {
+              <span class="spinner"></span>
+            }
+            @else {
+              <app-icon [name]="editId ? 'check' : 'plus'"/>
+            }
+            {{store.mutating() ? 'Saving…' : editId ? 'Save changes' : 'Create ticket'}}
+          </button>
+        </div>
+      </div>
+    </form>
+    <aside class="form-aside">
+      <app-ai-assistant-panel [disabled]="form.controls.title.invalid || form.controls.description.invalid" (analyze)="analyze()" (apply)="apply($event)"/>
+      <div class="writing-tips">
+        <span class="eyebrow">A GREAT TICKET STARTS WITH</span>
+        <ul>
+          <li>A clear description of the problem</li>
+          <li>Steps to reproduce the issue</li>
+          <li>Expected and actual behavior</li>
+          <li>The impact on your team or customers</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
 }

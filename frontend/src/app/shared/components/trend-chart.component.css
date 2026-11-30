@@ -1,0 +1,40 @@
+.chart-legend {
+  display:flex;
+  justify-content:flex-end;
+  gap:18px;
+  font-size:11px;
+  color:var(--ink-secondary);
+  margin-bottom:24px;
+}
+.chart-legend span { display:flex; align-items:center; gap:6px; }
+.chart-legend i { width:8px; height:8px; border-radius:2px; display:block; }
+.created-key,.created { background:var(--brand-cobalt); }
+.resolved-key,.resolved { background:#a7c7d9; }
+.bar-chart {
+  display:flex;
+  height:174px;
+  gap:22px;
+  padding:0 12px;
+  border-bottom:1px solid var(--border-soft);
+}
+.bar-group { flex:1; position:relative; height:100%; }
+.bars {
+  height:100%;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:6px;
+}
+.bar { width:24px; max-width:40%; min-height:2px; border-radius:3px 3px 0 0; }
+.bar-group>span {
+  position:absolute;
+  top:calc(100% + 10px);
+  width:100%;
+  text-align:center;
+  font-size:10px;
+  color:var(--ink-secondary);
+}
+.chart-data { margin-top:38px; font-size:11px; color:var(--ink-secondary); }
+summary { cursor:pointer; }
+table { width:100%; text-align:left; margin-top:10px; }
+td,th { padding:5px; }

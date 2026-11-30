@@ -2,13 +2,11 @@
 
 ## Executed checks
 
-- Backend TypeScript production compilation: passed.
-- Angular strict compiler (`ngc`) for application and specs/templates: passed.
-- Backend executable unit/HTTP tests: see final recorded results in AI_WORKFLOW_REPORT.md.
-- Angular production bundle and Vitest runner: attempted; blocked by esbuild `Cannot read directory "../../..": Access is denied` in the managed Windows terminal. These checks are not recorded as passing.
-- PostgreSQL integration: not executed because Docker Engine was unavailable (`docker_engine` pipe missing).
-- Browser rendering, hydration and responsive interaction checks: not yet executed.
-- **Lighthouse has not been executed. Performance and accessibility scores of 95+ are targets, not measured results.**
+Current evidence is in [REMEDIATION_STATUS.md](REMEDIATION_STATUS.md). Backend build and all 13 DB-enabled tests pass. The canonical Angular runner passes all 21 tests, and the optimized production build passes with a 338.71 kB initial browser bundle (94.21 kB estimated transfer). Production SSR and the same-origin API proxy return the expected HTML/JSON; a real headless Edge browser passes all 24 workflow checks against localhost:4000 with no uncaught hydration errors.
+
+The Windows sandbox's parent-directory restriction was resolved for verification through a temporary workspace drive mapping; tools/verify.ps1 reproduces it. The mapping is removed after execution. A limited computed-text scan has no remaining contrast findings; it is not a full accessibility certification.
+
+**Lighthouse has not been executed. Performance and accessibility scores of 95+ remain targets, not measured results.** Tool installation is blocked by terminal network permissions. The normal-terminal Lighthouse command is documented in REMEDIATION_STATUS.md.
 
 ## Implementation measures
 

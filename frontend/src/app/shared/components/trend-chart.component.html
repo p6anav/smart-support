@@ -1,0 +1,43 @@
+<div class="chart-legend">
+  <span>
+    <i class="created-key"></i>
+    Created
+  </span>
+  <span>
+    <i class="resolved-key"></i>
+    Resolved
+  </span>
+</div>
+<div class="bar-chart" role="img" aria-label="Ticket creation and resolution counts over the last six months. Exact values in the table below.">
+  @for (month of months(); track month.key) {
+    <div class="bar-group">
+      <div class="bars">
+        <div class="bar created" [style.height.%]="month.created / maximum() * 100" [attr.title]="month.created + ' created'"></div>
+        <div class="bar resolved" [style.height.%]="month.resolved / maximum() * 100" [attr.title]="month.resolved + ' resolved'"></div>
+      </div>
+      <span>{{month.month}}</span>
+    </div>
+  }
+</div>
+<details class="chart-data">
+  <summary>View chart data</summary>
+  <table>
+    <caption class="sr-only">Six-month ticket trends</caption>
+    <thead>
+      <tr>
+        <th scope="col">Month</th>
+        <th scope="col">Created</th>
+        <th scope="col">Resolved</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (m of months(); track m.key) {
+        <tr>
+          <th scope="row">{{m.key}}</th>
+          <td>{{m.created}}</td>
+          <td>{{m.resolved}}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</details>
